@@ -14,18 +14,15 @@ export const metadata: Metadata = {
       'Enterprise-grade hardware and reliable infrastructure for your next Minecraft community.',
     siteName: 'BAMBO NODES',
     type: 'website',
-    images: ['/bambo-hero.png'],
   },
   twitter: {
-    card: 'summary_large_image',
+    card: 'summary',
     title: 'BAMBO NODES — Premium Minecraft Server Hosting',
     description:
       'Enterprise-grade hardware and reliable infrastructure for your next Minecraft community.',
-    images: ['/bambo-hero.png'],
   },
   icons: {
     icon: '/icon.svg',
-    apple: '/apple-icon.png',
   },
 }
 
