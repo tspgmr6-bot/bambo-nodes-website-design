@@ -78,7 +78,7 @@ export function HeroSection() {
             Experience next-generation Minecraft hosting powered by enterprise-grade processors, ultra-fast NVMe storage, and reliable infrastructure.
           </p>
           <div className="hero-actions">
-            <a className="button button-primary button-large" href="#plans">Explore plans <ArrowRight size={17} aria-hidden="true" /></a>
+            <a className="button button-primary button-large" href="/minecraft-hosting#plans">Explore Minecraft plans <ArrowRight size={17} aria-hidden="true" /></a>
             <a className="button button-secondary button-large" href={orderUrls.discord} target="_blank" rel="noreferrer">Join Discord <ArrowUpRight size={16} aria-hidden="true" /></a>
           </div>
           <div className="hero-note"><span className="note-line" /> Simple setup. Serious hardware. Your community.</div>
@@ -108,7 +108,7 @@ export function HeroSection() {
           </div>
         ))}
       </div>
-      <a className="scroll-cue" href="#minecraft-hosting" aria-label="Scroll to Minecraft hosting plans"><ArrowDown size={17} /></a>
+      <a className="scroll-cue" href="/minecraft-hosting#plans" aria-label="View Minecraft hosting plans"><ArrowDown size={17} /></a>
     </section>
   )
 }
@@ -212,6 +212,41 @@ function LocationFlag({ flag }: { flag: 'india' | 'uae' | 'france' }) {
   )
 }
 
+export function HostingIntroSection() {
+  return (
+    <section className="service-intro-section section-space" id="services">
+      <div className="page-shell">
+        <SectionHeading
+          eyebrow="HOSTING SERVICES"
+          title={<>The right home for <span>your next project.</span></>}
+          description="Explore community-first Minecraft hosting today, or get in touch about the VPS service we are preparing."
+        />
+        <div className="service-intro-grid">
+          <article className="service-intro-card service-intro-minecraft">
+            <span className="service-intro-icon"><Server size={20} aria-hidden="true" /></span>
+            <span className="service-intro-kicker">AVAILABLE NOW</span>
+            <h3>Minecraft Server Hosting</h3>
+            <p>Choose from AMD EPYC and Performance tiers, with the existing RAM, CPU, storage, and region details listed on the plans page.</p>
+            <a className="button button-primary" href="/minecraft-hosting">Explore Minecraft plans <ArrowRight size={15} aria-hidden="true" /></a>
+          </article>
+          <article className="service-intro-card service-intro-vps">
+            <span className="service-intro-icon"><Cpu size={20} aria-hidden="true" /></span>
+            <span className="service-intro-kicker">COMING SOON</span>
+            <h3>VPS Hosting</h3>
+            <p>Premium virtual server hosting is in preparation. We will publish confirmed specifications and pricing when plans are ready.</p>
+            <a className="button button-secondary" href="/vps-hosting">Discover VPS hosting <ArrowRight size={15} aria-hidden="true" /></a>
+          </article>
+        </div>
+        <div className="service-promo-strip">
+          <span><ShieldCheck size={17} aria-hidden="true" /> Existing advertised regions</span>
+          <span><Headphones size={17} aria-hidden="true" /> Community-first support</span>
+          <a href="/invite-rewards">See invite rewards <ArrowRight size={15} aria-hidden="true" /></a>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 export function LocationsSection() {
   return (
     <section className="locations-section section-space" id="locations">
@@ -234,8 +269,8 @@ export function LocationsSection() {
                 {location.city && <span className="location-city"><MapPin size={13} /> {location.city}</span>}
                 <h3>{location.country}</h3>
                 <div className="location-processor"><Cpu size={14} /><span>{location.processor}</span></div>
-                {index === 0 ? (
-                  <a className="text-link" href="#plans">Explore India plans <ArrowRight size={15} /></a>
+                {location.country === 'India' ? (
+                  <a className="text-link" href="/minecraft-hosting#plans">Explore India plans <ArrowRight size={15} /></a>
                 ) : (
                   <a className="text-link" href={discordTicketUrl} target="_blank" rel="noreferrer">Ask about this location <ArrowUpRight size={15} /></a>
                 )}
@@ -333,8 +368,8 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="page-shell">
         <div className="footer-main">
-          <div className="footer-brand"><a className="brand-mark" href="#home" aria-label="Bambo Nodes home"><span className="brand-symbol" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><path d="M18 3 32 11v14L18 33 4 25V11L18 3Z" stroke="currentColor" strokeWidth="1.5"/><path d="m18 3 14 8-14 8-14-8 14-8Z" fill="currentColor" fillOpacity=".2"/><path d="M18 19v14m0-14L4 11m14 8 14-8" stroke="currentColor" strokeWidth="1.5"/></svg></span><span className="brand-name">BAMBO<span>NODES</span></span></a><p>Serious server hardware.<br />A better home for your next world.</p><a className="footer-discord" href={orderUrls.discord} target="_blank" rel="noreferrer"><span className="support-live-dot" /> Find us on Discord <ArrowUpRight size={14} /></a></div>
-          <div className="footer-links"><div><b>EXPLORE</b><a href="#minecraft-hosting">Minecraft hosting</a><a href="#performance">Performance plans</a><a href="#locations">Locations</a><a href="#rewards">Invite rewards</a></div><div><b>COMPANY</b><a href="#about">About us</a><a href="#support">Support</a><a href="#legal">Terms of service</a><a href="#legal">Privacy policy</a><a href="#legal">Refund policy</a></div></div>
+          <div className="footer-brand"><a className="brand-mark" href="/#home" aria-label="Bambo Nodes home"><span className="brand-symbol" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><path d="M18 3 32 11v14L18 33 4 25V11L18 3Z" stroke="currentColor" strokeWidth="1.5"/><path d="m18 3 14 8-14 8-14-8 14-8Z" fill="currentColor" fillOpacity=".2"/><path d="M18 19v14m0-14L4 11m14 8 14-8" stroke="currentColor" strokeWidth="1.5"/></svg></span><span className="brand-name">BAMBO<span>NODES</span></span></a><p>Serious server hardware.<br />A better home for your next world.</p><a className="footer-discord" href={orderUrls.discord} target="_blank" rel="noreferrer"><span className="support-live-dot" /> Find us on Discord <ArrowUpRight size={14} /></a></div>
+          <div className="footer-links"><div><b>EXPLORE</b><a href="/minecraft-hosting">Minecraft hosting</a><a href="/vps-hosting">VPS hosting</a><a href="/#locations">Locations</a><a href="/invite-rewards">Invite rewards</a></div><div><b>COMPANY</b><a href="/#about">About us</a><a href="/#support">Support</a><a href="/#legal">Terms of service</a><a href="/#legal">Privacy policy</a><a href="/#legal">Refund policy</a></div></div>
         </div>
         <div className="legal-note" id="legal"><ShieldCheck size={15} /><p>For current Terms of Service, Privacy Policy, and Refund Policy details, please contact us through the official Discord support ticket channel.</p><a href={discordTicketUrl} target="_blank" rel="noreferrer">Contact support <ArrowUpRight size={13} /></a></div>
         <div className="footer-bottom"><span>© 2026 BAMBO NODES. All rights reserved.</span><span className="footer-status"><span className="live-dot" /> Hosting for your next world</span></div>

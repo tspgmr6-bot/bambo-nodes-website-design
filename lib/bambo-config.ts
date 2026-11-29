@@ -43,7 +43,8 @@ export const performancePlans: HostingPlan[] = [
 ]
 
 export const locations = [
-  { country: 'India', city: 'Mumbai', processor: 'AMD EPYC 7502', flag: 'india' },
+  { country: 'India', city: 'Delhi', processor: 'AMD EPYC 7502', flag: 'india' },
+  { country: 'India', city: 'Mumbai', processor: 'AMD EPYC 9', flag: 'india' },
   { country: 'United Arab Emirates', city: 'Dubai', processor: 'Intel Xeon Platinum', flag: 'uae' },
   { country: 'France', city: undefined, processor: 'AMD Ryzen 9', flag: 'france' },
 ] as const

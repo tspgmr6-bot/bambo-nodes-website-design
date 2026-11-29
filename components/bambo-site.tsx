@@ -1,30 +1,33 @@
+import type { ReactNode } from 'react'
 import { BamboNavigation } from '@/components/bambo-navigation'
 import {
   AboutSection,
-  AmdPlansSection,
   HeroSection,
+  HostingIntroSection,
   LocationsSection,
-  PerformancePlansSection,
-  RewardsSection,
   SiteFooter,
   SupportSection,
 } from '@/components/bambo-sections'
 
-export function BamboSite() {
+export function BamboSiteFrame({ children }: { children: ReactNode }) {
   return (
     <>
-      <div className="announcement-bar"><span className="live-dot" /> Your next world starts here <span className="announcement-divider" /> Minecraft hosting built for communities <a href="#plans">Explore plans <span aria-hidden="true">→</span></a></div>
+      <div className="announcement-bar"><span className="live-dot" /> Your next world starts here <span className="announcement-divider" /> Hosting built for communities <a href="/minecraft-hosting">Explore services <span aria-hidden="true">→</span></a></div>
       <BamboNavigation />
-      <main>
-        <HeroSection />
-        <AmdPlansSection />
-        <PerformancePlansSection />
-        <LocationsSection />
-        <RewardsSection />
-        <AboutSection />
-        <SupportSection />
-      </main>
+      <main>{children}</main>
       <SiteFooter />
     </>
+  )
+}
+
+export function BamboSite() {
+  return (
+    <BamboSiteFrame>
+      <HeroSection />
+      <HostingIntroSection />
+      <LocationsSection />
+      <AboutSection />
+      <SupportSection />
+    </BamboSiteFrame>
   )
 }

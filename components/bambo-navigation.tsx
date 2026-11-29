@@ -1,22 +1,18 @@
 'use client'
 
 import { useState } from 'react'
-import { ArrowUpRight, Menu, X } from 'lucide-react'
-import { orderUrls } from '@/lib/bambo-config'
+import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react'
 
 const navigation = [
-  { label: 'Home', href: '#home' },
-  { label: 'Minecraft Hosting', href: '#minecraft-hosting' },
-  { label: 'Performance Plans', href: '#performance' },
-  { label: 'Locations', href: '#locations' },
-  { label: 'Invite Rewards', href: '#rewards' },
-  { label: 'About Us', href: '#about' },
-  { label: 'Support', href: '#support' },
+  { label: 'Home', href: '/' },
+  { label: 'Locations', href: '/#locations' },
+  { label: 'About Us', href: '/#about' },
+  { label: 'Support', href: '/#support' },
 ]
 
 function BrandMark() {
   return (
-    <a href="#home" className="brand-mark" aria-label="Bambo Nodes home">
+    <a href="/#home" className="brand-mark" aria-label="Bambo Nodes home">
       <span className="brand-symbol" aria-hidden="true">
         <svg viewBox="0 0 36 36" fill="none">
           <path d="M18 3 32 11v14L18 33 4 25V11L18 3Z" stroke="currentColor" strokeWidth="1.5" />
@@ -38,17 +34,25 @@ export function BamboNavigation() {
       <div className="nav-shell page-shell">
         <BrandMark />
         <nav className="desktop-nav" aria-label="Main navigation">
-          {navigation.map((item) => (
-            <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>
-              {item.label}
-            </a>
+          {navigation.slice(0, 1).map((item) => (
+            <a key={item.href} href={item.href}>{item.label}</a>
+          ))}
+          <details className="services-menu">
+            <summary>Services <ChevronDown size={13} aria-hidden="true" /></summary>
+            <div className="services-dropdown">
+              <a href="/minecraft-hosting">Minecraft Server Hosting</a>
+              <a href="/vps-hosting">VPS Hosting</a>
+            </div>
+          </details>
+          {navigation.slice(1).map((item) => (
+            <a key={item.href} href={item.href}>{item.label}</a>
           ))}
         </nav>
         <div className="nav-actions">
-          <a className="client-link" href={orderUrls.clientArea} target="_blank" rel="noreferrer">
-            Client area <ArrowUpRight size={14} aria-hidden="true" />
+          <a className="client-link" href="https://gp.bambonodes.com" target="_blank" rel="noreferrer">
+            Client Area <ArrowUpRight size={14} aria-hidden="true" />
           </a>
-          <a className="button button-primary nav-order" href="#plans">
+          <a className="button button-primary nav-order" href="/minecraft-hosting#plans">
             Order now <ArrowUpRight size={15} aria-hidden="true" />
           </a>
         </div>
@@ -69,15 +73,25 @@ export function BamboNavigation() {
         aria-label="Mobile navigation"
         aria-hidden={!menuOpen}
       >
-        {navigation.map((item) => (
+        {navigation.slice(0, 1).map((item) => (
           <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>
             {item.label}
           </a>
         ))}
-        <a className="mobile-client" href={orderUrls.clientArea} target="_blank" rel="noreferrer" tabIndex={menuOpen ? 0 : -1}>
-          Client area <ArrowUpRight size={14} aria-hidden="true" />
+        <details className="mobile-services-menu" tabIndex={menuOpen ? 0 : -1}>
+          <summary>Services <ChevronDown size={14} aria-hidden="true" /></summary>
+          <a href="/minecraft-hosting" onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>Minecraft Server Hosting</a>
+          <a href="/vps-hosting" onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>VPS Hosting</a>
+        </details>
+        {navigation.slice(1).map((item) => (
+          <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>
+            {item.label}
+          </a>
+        ))}
+        <a className="mobile-client" href="https://gp.bambonodes.com" target="_blank" rel="noreferrer" tabIndex={menuOpen ? 0 : -1}>
+          Client Area <ArrowUpRight size={14} aria-hidden="true" />
         </a>
-        <a className="button button-primary mobile-order" href="#plans" onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>
+        <a className="button button-primary mobile-order" href="/minecraft-hosting#plans" onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>
           Explore plans <ArrowUpRight size={15} aria-hidden="true" />
         </a>
       </nav>

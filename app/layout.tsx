@@ -3,9 +3,9 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'BAMBO NODES — Premium Minecraft Server Hosting',
+  title: 'BAMBO NODES — Minecraft & VPS Hosting',
   description:
-    'Power your Minecraft world with BAMBO NODES. Explore AMD EPYC hosting, performance server plans, global locations, and community-first support.',
+    'Explore BAMBO NODES Minecraft hosting, upcoming VPS hosting, global locations, community rewards, and support.',
   applicationName: 'BAMBO NODES',
   generator: 'v0.app',
   openGraph: {
