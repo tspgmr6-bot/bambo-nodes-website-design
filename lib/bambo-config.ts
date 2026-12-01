@@ -45,13 +45,13 @@ export const vpsPlans: HostingPlan[] = [
 ]
 
 export const performancePlans: HostingPlan[] = [
-  { name: 'Performance Dirt', ram: '2GB', cpu: '100%', storage: '10GB SSD', priceInr: 40 },
-  { name: 'Performance Stone', ram: '4GB', cpu: '200%', storage: '20GB SSD', priceInr: 80 },
-  { name: 'Performance Iron', ram: '8GB', cpu: '300%', storage: '30GB SSD', priceInr: 160, popular: true },
-  { name: 'Performance Redstone', ram: '16GB', cpu: '400%', storage: '40GB SSD', priceInr: 320, popular: true },
-  { name: 'Performance Gold', ram: '32GB', cpu: '450%', storage: '40GB SSD', priceInr: 640 },
-  { name: 'Performance Emerald', ram: '48GB', cpu: '500%', storage: '50GB SSD', priceInr: 900 },
-  { name: 'Performance Netherite', ram: '64GB', cpu: '700%', storage: '60GB SSD', priceInr: 1300 },
+  { name: 'Dirt', ram: '2GB', cpu: '100%', storage: '10GB SSD', priceInr: 40 },
+  { name: 'Stone', ram: '4GB', cpu: '200%', storage: '20GB SSD', priceInr: 80 },
+  { name: 'Iron', ram: '8GB', cpu: '300%', storage: '30GB SSD', priceInr: 160, popular: true },
+  { name: 'Redstone', ram: '16GB', cpu: '400%', storage: '40GB SSD', priceInr: 320, popular: true },
+  { name: 'Gold', ram: '32GB', cpu: '450%', storage: '40GB SSD', priceInr: 640 },
+  { name: 'Emerald', ram: '48GB', cpu: '500%', storage: '50GB SSD', priceInr: 900 },
+  { name: 'Netherite', ram: '64GB', cpu: '700%', storage: '60GB SSD', priceInr: 1300 },
 ]
 
 export const locations = [
