@@ -9,9 +9,7 @@ import {
   Box,
   Check,
   CircleHelp,
-  Cloud,
   Cpu,
-  Gamepad2,
   Database,
   Gem,
   Gift,
@@ -72,7 +70,7 @@ function SectionHeading({
 
 export function HeroSection({ variant = 'home' }: { variant?: 'home' | 'minecraft' }) {
   const isMinecraft = variant === 'minecraft'
-  const primaryHref = isMinecraft ? '#plans' : '#services'
+  const primaryHref = isMinecraft ? '#plans' : '/services'
 
   return (
     <section className={`hero-section${isMinecraft ? ' hero-section-minecraft' : ' hero-section-home'}`} id="home">
@@ -83,21 +81,17 @@ export function HeroSection({ variant = 'home' }: { variant?: 'home' | 'minecraf
           <p className="hero-description">
             {isMinecraft
               ? 'High-performance Minecraft server hosting with powerful AMD infrastructure, NVMe storage, and a community-focused team behind you.'
-              : 'Premium Minecraft and VPS hosting powered by enterprise-grade infrastructure, high-performance processors, and reliable support.'}
+              : 'Premium server hosting powered by enterprise-grade infrastructure, high-performance processors, and responsive support.'}
           </p>
           <div className="hero-actions">
             <a className="button button-primary button-large" href={primaryHref}>
-              {isMinecraft ? 'Explore Minecraft plans' : 'Explore services'} <ArrowRight size={17} aria-hidden="true" />
+              {isMinecraft ? 'Explore Minecraft plans' : 'View our services'} <ArrowRight size={17} aria-hidden="true" />
             </a>
             <a className="button button-secondary button-large" href={orderUrls.discord} target="_blank" rel="noreferrer">
               Join Discord <ArrowUpRight size={16} aria-hidden="true" />
             </a>
           </div>
-          <div className="hero-note"><span className="note-line" /> Two focused services. One serious infrastructure partner.</div>
-          <div className="hero-service-chips" aria-label="Hosting services">
-            <a href="/minecraft-hosting"><span className="service-chip-mark"><Gamepad2 size={14} aria-hidden="true" /></span>Minecraft Hosting<ArrowUpRight size={12} aria-hidden="true" /></a>
-            <a href="/vps-hosting"><span className="service-chip-mark"><Cloud size={14} aria-hidden="true" /></span>VPS Hosting<ArrowUpRight size={12} aria-hidden="true" /></a>
-          </div>
+          <div className="hero-note"><span className="note-line" /> Built for communities, creators, and growing workloads.</div>
         </div>
         <div className="hero-art">
           <div className="art-orbit art-orbit-one" />
@@ -126,7 +120,7 @@ export function HeroSection({ variant = 'home' }: { variant?: 'home' | 'minecraf
           </div>
         ))}
       </div>
-      <a className="scroll-cue" href={primaryHref} aria-label={isMinecraft ? 'View Minecraft hosting plans' : 'Explore hosting services'}><ArrowDown size={17} aria-hidden="true" /></a>
+      <a className="scroll-cue" href={primaryHref} aria-label={isMinecraft ? 'View Minecraft hosting plans' : 'View our services'}><ArrowDown size={17} aria-hidden="true" /></a>
     </section>
   )
 }
@@ -296,7 +290,7 @@ export function LocationsSection() {
         <SectionHeading
           eyebrow="GLOBAL LOCATIONS"
           title={<>Closer to your <span>community.</span></>}
-          description="Choose a region to find the hardware that fits your next Minecraft world."
+          description="Regional infrastructure designed to keep workloads closer to their communities."
         />
         <div className="location-grid">
           {locations.map((location, index) => (
@@ -312,7 +306,7 @@ export function LocationsSection() {
                 <h3>{location.country}</h3>
                 <div className="location-processor"><Cpu size={14} /><span>{location.processor}</span></div>
                 {location.country === 'India' ? (
-                  <a className="text-link" href="/minecraft-hosting#plans">Explore India plans <ArrowRight size={15} /></a>
+                  <a className="text-link" href="/services">View our services <ArrowRight size={15} /></a>
                 ) : (
                   <a className="text-link" href={discordTicketUrl} target="_blank" rel="noreferrer">Ask about this location <ArrowUpRight size={15} /></a>
                 )}
@@ -379,8 +373,8 @@ export function AboutSection() {
         <div className="about-copy">
           <SectionHeading
             eyebrow="ABOUT BAMBO NODES"
-            title={<>BUILT FOR MINECRAFT <span>COMMUNITIES.</span></>}
-            description="BAMBO NODES delivers powerful and affordable Minecraft server hosting with modern infrastructure, high-performance hardware, and community-focused support. Whether you're starting a small survival server or managing a large Minecraft network, we have a plan for your journey."
+            title={<>READY FOR WHAT&apos;S <span>NEXT.</span></>}
+            description="BAMBO NODES pairs dependable infrastructure with modern hardware and community-first support, helping creators, teams, and organizations bring their ideas online with confidence."
             align="left"
           />
           <a className="text-link" href="#support">Meet your support team <ArrowRight size={15} /></a>
@@ -395,7 +389,7 @@ export function SupportSection() {
     <section className="support-section" id="support">
       <div className="page-shell support-panel">
         <div className="support-emblem"><CircleHelp size={23} aria-hidden="true" /></div>
-        <div className="support-copy"><SectionEyebrow>HERE WHEN YOU NEED US</SectionEyebrow><h2>Need help? We&apos;re here <span>24/7.</span></h2><p>Our support team is ready to assist with your Minecraft hosting experience.</p><div className="support-destination"><span className="support-live-dot" /><span>Main support destination</span><b>Discord · Support tickets</b></div></div>
+        <div className="support-copy"><SectionEyebrow>HERE WHEN YOU NEED US</SectionEyebrow><h2>Need help? We&apos;re here <span>24/7.</span></h2><p>Our support team is ready to help with your hosting and infrastructure questions.</p><div className="support-destination"><span className="support-live-dot" /><span>Main support destination</span><b>Discord · Support tickets</b></div></div>
         <div className="support-actions">
           <a className="button button-primary button-large" href={discordTicketUrl} target="_blank" rel="noreferrer">Create support ticket <ArrowUpRight size={16} /></a>
           <a className="button button-secondary button-large" href={orderUrls.discord} target="_blank" rel="noreferrer">Join Discord <ArrowUpRight size={16} /></a>

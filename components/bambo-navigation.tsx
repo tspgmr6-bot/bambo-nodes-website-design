@@ -118,7 +118,11 @@ export function BamboNavigation() {
   const [openDropdown, setOpenDropdown] = useState<'services' | 'locations' | null>(null)
   const pathname = usePathname()
   const headerRef = useRef<HTMLElement>(null)
-  const orderHref = pathname.startsWith('/vps-hosting') ? '/vps-hosting#vps-plans' : '/minecraft-hosting#plans'
+  const orderHref = pathname.startsWith('/vps-hosting')
+    ? '/vps-hosting#vps-plans'
+    : pathname.startsWith('/minecraft-hosting')
+      ? '/minecraft-hosting#plans'
+      : '/services'
 
   useEffect(() => {
     function handlePointerDown(event: PointerEvent) {
