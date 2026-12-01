@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function MinecraftHostingPage() {
   return (
     <BamboSiteFrame>
-      <HeroSection />
+      <HeroSection variant="minecraft" />
       <AmdPlansSection />
       <PerformancePlansSection />
       <SupportSection />

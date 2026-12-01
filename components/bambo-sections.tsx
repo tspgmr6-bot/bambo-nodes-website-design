@@ -9,7 +9,9 @@ import {
   Box,
   Check,
   CircleHelp,
+  Cloud,
   Cpu,
+  Gamepad2,
   Database,
   Gem,
   Gift,
@@ -38,10 +40,10 @@ import {
 } from '@/lib/bambo-config'
 
 const heroHighlights = [
-  { icon: ShieldCheck, label: 'Uptime target', value: '99.9%' },
-  { icon: Cpu, label: 'Enterprise hardware', value: 'AMD EPYC' },
-  { icon: Headphones, label: 'Support', value: '24/7 Support' },
-  { icon: Zap, label: 'Deployment', value: 'Instant deployment' },
+  { icon: Cpu, label: 'Enterprise hardware', value: 'AMD EPYC processors' },
+  { icon: MapPin, label: 'Global locations', value: 'Delhi · Mumbai · Dubai · France' },
+  { icon: Zap, label: 'Automated deployment', value: 'A faster start for your world' },
+  { icon: Headphones, label: 'Dedicated support', value: 'Community-first assistance' },
 ]
 
 function SectionEyebrow({ children }: { children: ReactNode }) {
@@ -68,40 +70,55 @@ function SectionHeading({
   )
 }
 
-export function HeroSection() {
+export function HeroSection({ variant = 'home' }: { variant?: 'home' | 'minecraft' }) {
+  const isMinecraft = variant === 'minecraft'
+  const primaryHref = isMinecraft ? '#plans' : '#services'
+
   return (
-    <section className="hero-section" id="home">
+    <section className={`hero-section${isMinecraft ? ' hero-section-minecraft' : ' hero-section-home'}`} id="home">
       <div className="hero-grid page-shell">
         <div className="hero-copy">
-          <div className="hero-kicker"><span className="live-dot" /> BUILT FOR YOUR NEXT WORLD</div>
-          <h1>POWER YOUR WORLD.<br /><span>HOST WITHOUT LIMITS.</span></h1>
+          <div className="hero-kicker"><span className="live-dot" /> HIGH PERFORMANCE HOSTING WITHOUT LIMITS</div>
+          <h1>{isMinecraft ? <>BUILD YOUR SERVER.<br /><span>GROW YOUR WORLD.</span></> : <>HOST YOUR WORLD.<br /><span>UNLEASH YOUR POWER.</span></>}</h1>
           <p className="hero-description">
-            Experience next-generation Minecraft hosting powered by enterprise-grade processors, ultra-fast NVMe storage, and reliable infrastructure.
+            {isMinecraft
+              ? 'High-performance Minecraft server hosting with powerful AMD infrastructure, NVMe storage, and a community-focused team behind you.'
+              : 'Premium Minecraft and VPS hosting powered by enterprise-grade infrastructure, high-performance processors, and reliable support.'}
           </p>
           <div className="hero-actions">
-            <a className="button button-primary button-large" href="/minecraft-hosting#plans">Explore Minecraft plans <ArrowRight size={17} aria-hidden="true" /></a>
-            <a className="button button-secondary button-large" href={orderUrls.discord} target="_blank" rel="noreferrer">Join Discord <ArrowUpRight size={16} aria-hidden="true" /></a>
+            <a className="button button-primary button-large" href={primaryHref}>
+              {isMinecraft ? 'Explore Minecraft plans' : 'Explore services'} <ArrowRight size={17} aria-hidden="true" />
+            </a>
+            <a className="button button-secondary button-large" href={orderUrls.discord} target="_blank" rel="noreferrer">
+              Join Discord <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
           </div>
-          <div className="hero-note"><span className="note-line" /> Simple setup. Serious hardware. Your community.</div>
+          <div className="hero-note"><span className="note-line" /> Two focused services. One serious infrastructure partner.</div>
+          <div className="hero-service-chips" aria-label="Hosting services">
+            <a href="/minecraft-hosting"><span className="service-chip-mark"><Gamepad2 size={14} aria-hidden="true" /></span>Minecraft Hosting<ArrowUpRight size={12} aria-hidden="true" /></a>
+            <a href="/vps-hosting"><span className="service-chip-mark"><Cloud size={14} aria-hidden="true" /></span>VPS Hosting<ArrowUpRight size={12} aria-hidden="true" /></a>
+          </div>
         </div>
         <div className="hero-art">
           <div className="art-orbit art-orbit-one" />
           <div className="art-orbit art-orbit-two" />
           <div className="art-glow" />
+          <div className="art-scanline" aria-hidden="true" />
           <Image
-            src="/bambo-hero.png"
-            alt="A floating emerald and graphite voxel cube, representing a powerful Minecraft server"
-            width={900}
-            height={900}
+            src="/bambo-hero-cinematic.png"
+            alt="A cinematic emerald-lit server rack framed by floating voxel-inspired blocks"
+            width={1024}
+            height={1024}
             priority
+            sizes="(max-width: 580px) 100vw, (max-width: 820px) 46vw, 48vw"
             className="hero-image"
           />
-          <div className="floating-chip chip-server"><span className="chip-icon"><Server size={15} /></span><span><b>EPYC 7502</b><small>Power under the hood</small></span></div>
-          <div className="floating-chip chip-storage"><span className="chip-icon"><HardDrive size={15} /></span><span><b>NVMe storage</b><small>Fast world loading</small></span></div>
-          <div className="art-caption"><span className="caption-square" /> ENGINEERED TO KEEP YOU IN-GAME</div>
+          <div className="floating-chip chip-server"><span className="chip-icon"><Server size={15} aria-hidden="true" /></span><span><b>AMD EPYC</b><small>Enterprise processors</small></span></div>
+          <div className="floating-chip chip-storage"><span className="chip-icon"><HardDrive size={15} aria-hidden="true" /></span><span><b>NVMe infrastructure</b><small>Built for responsive worlds</small></span></div>
+          <div className="art-caption"><span className="caption-square" /> ENGINEERED FOR WHAT YOU BUILD</div>
         </div>
       </div>
-      <div className="hero-highlights page-shell">
+      <div className="hero-highlights page-shell" aria-label="BAMBO NODES infrastructure highlights">
         {heroHighlights.map(({ icon: Icon, label, value }) => (
           <div className="highlight-item" key={label}>
             <span className="highlight-icon"><Icon size={17} aria-hidden="true" /></span>
@@ -109,7 +126,7 @@ export function HeroSection() {
           </div>
         ))}
       </div>
-      <a className="scroll-cue" href="/minecraft-hosting#plans" aria-label="View Minecraft hosting plans"><ArrowDown size={17} /></a>
+      <a className="scroll-cue" href={primaryHref} aria-label={isMinecraft ? 'View Minecraft hosting plans' : 'Explore hosting services'}><ArrowDown size={17} aria-hidden="true" /></a>
     </section>
   )
 }
@@ -221,31 +238,52 @@ export function HostingIntroSection() {
     <section className="service-intro-section section-space" id="services">
       <div className="page-shell">
         <SectionHeading
-          eyebrow="HOSTING SERVICES"
-          title={<>The right home for <span>your next project.</span></>}
-            description="Explore community-first Minecraft hosting and newly available AMD EPYC VPS plans."
-
+          eyebrow="TWO SERVICES. ONE STANDARD."
+          title={<>POWERFUL HOSTING.<br /><span>BUILT FOR YOUR WORLD.</span></>}
+          description="Choose focused infrastructure for your next Minecraft community or the projects you want to run your own way."
         />
         <div className="service-intro-grid">
           <article className="service-intro-card service-intro-minecraft">
-            <span className="service-intro-icon"><Server size={20} aria-hidden="true" /></span>
-            <span className="service-intro-kicker">AVAILABLE NOW</span>
-            <h3>Minecraft Server Hosting</h3>
-            <p>Choose from AMD EPYC and Performance tiers, with the existing RAM, CPU, storage, and region details listed on the plans page.</p>
-            <a className="button button-primary" href="/minecraft-hosting">Explore Minecraft plans <ArrowRight size={15} aria-hidden="true" /></a>
+            <div className="service-card-copy">
+              <span className="service-intro-kicker"><span className="service-status-dot" /> MINECRAFT SERVER HOSTING</span>
+              <h3>Your world,<br /><span>your rules.</span></h3>
+              <p>High-performance Minecraft hosting with AMD EPYC and Performance plans for worlds that deserve a dependable home.</p>
+              <div className="service-feature-list">
+                <span><Cpu size={14} aria-hidden="true" /> Purpose-built plan tiers</span>
+                <span><HardDrive size={14} aria-hidden="true" /> NVMe and SSD storage</span>
+                <span><Headphones size={14} aria-hidden="true" /> Community-first support</span>
+              </div>
+              <a className="button button-primary" href="/minecraft-hosting">Explore Minecraft plans <ArrowRight size={15} aria-hidden="true" /></a>
+            </div>
+            <div className="service-card-visual service-card-visual-minecraft" aria-hidden="true">
+              <div className="service-visual-grid" />
+              <Image src="/bambo-hero-cinematic.png" alt="" fill sizes="(max-width: 680px) 100vw, 42vw" className="service-card-image" />
+              <span className="service-visual-label"><span /> WORLD NODE / 01</span>
+            </div>
           </article>
           <article className="service-intro-card service-intro-vps">
-            <span className="service-intro-icon"><Cpu size={20} aria-hidden="true" /></span>
-            <span className="service-intro-kicker">AVAILABLE NOW</span>
-            <h3>VPS Hosting</h3>
-            <p>Choose from five AMD EPYC 7502 configurations with LXC virtualization, NVMe storage, and monthly pricing.</p>
-            <a className="button button-secondary" href="/vps-hosting">Discover VPS hosting <ArrowRight size={15} aria-hidden="true" /></a>
+            <div className="service-card-copy">
+              <span className="service-intro-kicker"><span className="service-status-dot" /> VPS HOSTING</span>
+              <h3>More room<br /><span>to build.</span></h3>
+              <p>Powerful virtual private servers with AMD EPYC hardware, LXC virtualization, and clear monthly plan details.</p>
+              <div className="service-feature-list">
+                <span><Server size={14} aria-hidden="true" /> Five available configurations</span>
+                <span><HardDrive size={14} aria-hidden="true" /> NVMe SSD storage</span>
+                <span><MapPin size={14} aria-hidden="true" /> Delhi, India location</span>
+              </div>
+              <a className="button button-secondary" href="/vps-hosting">Discover VPS hosting <ArrowRight size={15} aria-hidden="true" /></a>
+            </div>
+            <div className="service-card-visual service-card-visual-vps" aria-hidden="true">
+              <div className="service-visual-grid" />
+              <Image src="/bambo-vps-rack.png" alt="" fill sizes="(max-width: 680px) 100vw, 42vw" className="service-card-image" />
+              <span className="service-visual-label"><span /> VPS NODE / 02</span>
+            </div>
           </article>
         </div>
         <div className="service-promo-strip">
-          <span><ShieldCheck size={17} aria-hidden="true" /> Existing advertised regions</span>
-          <span><Headphones size={17} aria-hidden="true" /> Community-first support</span>
-          <a href="/invite-rewards">See invite rewards <ArrowRight size={15} aria-hidden="true" /></a>
+          <span><ShieldCheck size={17} aria-hidden="true" /> Enterprise-grade infrastructure</span>
+          <span><MapPin size={17} aria-hidden="true" /> Multiple global locations</span>
+          <a href="/#support">Talk to our team <ArrowRight size={15} aria-hidden="true" /></a>
         </div>
       </div>
     </section>
@@ -263,7 +301,7 @@ export function LocationsSection() {
         />
         <div className="location-grid">
           {locations.map((location, index) => (
-            <article className={`location-card location-card-${index + 1}`} key={location.country}>
+            <article className={`location-card location-card-${index + 1}`} key={`${location.country}-${location.city ?? 'region'}`}>
               <div className="location-art">
                 <div className="location-art-grid" />
                 <div className="location-monument" aria-hidden="true"><span /><span /><span /></div>

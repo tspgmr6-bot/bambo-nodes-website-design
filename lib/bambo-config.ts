@@ -1,3 +1,6 @@
+export const announcementText =
+  process.env.NEXT_PUBLIC_ANNOUNCEMENT_TEXT?.trim() || 'BAMBO NODES — POWER YOUR WORLD WITHOUT LIMITS.'
+
 export const discordTicketUrl =
   'https://discord.com/channels/1405753051742208020/1576252565979212162'
 

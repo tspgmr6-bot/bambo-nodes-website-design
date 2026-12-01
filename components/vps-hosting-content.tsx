@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -71,6 +72,7 @@ export function VpsHostingContent() {
             </div>
           </div>
           <aside className="vps-status-card" aria-label="VPS availability">
+            <div className="vps-status-art" aria-hidden="true"><Image src="/bambo-vps-rack.png" alt="" fill sizes="(max-width: 820px) 90vw, 34vw" /></div>
             <div className="vps-status-card-top"><span className="service-intro-icon"><Server size={19} aria-hidden="true" /></span><span>VPS PLANS</span></div>
             <div className="vps-status-word">PLANS<br /><span>OPEN</span></div>
             <p>Five AMD EPYC 7502 configurations with LXC virtualization and Delhi hosting.</p>

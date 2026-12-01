@@ -6,13 +6,13 @@ import './globals.css'
 export const metadata: Metadata = {
   title: 'BAMBO NODES — Minecraft & VPS Hosting',
   description:
-    'Explore BAMBO NODES Minecraft hosting, AMD EPYC VPS plans, global locations, community rewards, and support.',
+    'Premium Minecraft server and VPS hosting from BAMBO NODES, powered by enterprise-grade infrastructure and community-focused support.',
   applicationName: 'BAMBO NODES',
   generator: 'v0.app',
   openGraph: {
     title: 'BAMBO NODES — Minecraft & VPS Hosting',
     description:
-      'Premium Minecraft hosting and AMD EPYC VPS plans with Delhi-based NVMe infrastructure.',
+      'Premium Minecraft server and VPS hosting powered by enterprise-grade infrastructure and community-focused support.',
     siteName: 'BAMBO NODES',
     type: 'website',
   },
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     card: 'summary',
     title: 'BAMBO NODES — Minecraft & VPS Hosting',
     description:
-      'Premium Minecraft hosting and AMD EPYC VPS plans with Delhi-based NVMe infrastructure.',
+      'Premium Minecraft server and VPS hosting powered by enterprise-grade infrastructure and community-focused support.',
   },
   icons: {
     icon: '/icon.svg',

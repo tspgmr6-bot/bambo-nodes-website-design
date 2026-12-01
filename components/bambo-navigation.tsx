@@ -1,15 +1,47 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
-import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react'
+import {
+  ArrowRight,
+  ArrowUpRight,
+  ChevronDown,
+  Cloud,
+  Gamepad2,
+  MapPin,
+  Menu,
+  Server,
+  UserRound,
+  X,
+} from 'lucide-react'
 import { currencyOptions, languageOptions, useSitePreferences } from '@/components/site-preferences'
 
 const navigation = [
   { label: 'Home', href: '/' },
-  { label: 'Locations', href: '/#locations' },
   { label: 'About Us', href: '/#about' },
   { label: 'Support', href: '/#support' },
+]
+
+const serviceLinks = [
+  {
+    title: 'Minecraft Server Hosting',
+    description: 'High-performance hosting for your next world.',
+    href: '/minecraft-hosting',
+    icon: Gamepad2,
+  },
+  {
+    title: 'VPS Hosting',
+    description: 'Powerful virtual servers, built to scale.',
+    href: '/vps-hosting',
+    icon: Cloud,
+  },
+]
+
+const locationLinks = [
+  { name: 'India · Delhi', hardware: 'AMD EPYC 7502' },
+  { name: 'India · Mumbai', hardware: 'AMD EPYC 9' },
+  { name: 'Dubai', hardware: 'Intel Xeon Platinum' },
+  { name: 'France', hardware: 'AMD Ryzen 9' },
 ]
 
 function PreferenceDropdown<T extends string>({
@@ -83,24 +115,98 @@ function BrandMark() {
 
 export function BamboNavigation() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [openDropdown, setOpenDropdown] = useState<'services' | 'locations' | null>(null)
   const pathname = usePathname()
+  const headerRef = useRef<HTMLElement>(null)
   const orderHref = pathname.startsWith('/vps-hosting') ? '/vps-hosting#vps-plans' : '/minecraft-hosting#plans'
 
+  useEffect(() => {
+    function handlePointerDown(event: PointerEvent) {
+      if (!headerRef.current?.contains(event.target as Node)) {
+        setOpenDropdown(null)
+        setMenuOpen(false)
+      }
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setOpenDropdown(null)
+        setMenuOpen(false)
+      }
+    }
+
+    document.addEventListener('pointerdown', handlePointerDown)
+    document.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown)
+      document.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [])
+
   return (
-    <header className="site-header">
+    <header ref={headerRef} className="site-header">
       <div className="nav-shell page-shell">
         <BrandMark />
         <nav className="desktop-nav" aria-label="Main navigation">
-          {navigation.slice(0, 1).map((item) => (
-            <a key={item.href} href={item.href}>{item.label}</a>
-          ))}
-          <details className="services-menu">
-            <summary>Services <ChevronDown size={13} aria-hidden="true" /></summary>
-            <div className="services-dropdown">
-              <a href="/minecraft-hosting">Minecraft Server Hosting</a>
-              <a href="/vps-hosting">VPS Hosting</a>
+          <a href="/">Home</a>
+          <div
+            className={`nav-dropdown${openDropdown === 'services' ? ' is-open' : ''}`}
+            onMouseEnter={() => setOpenDropdown('services')}
+            onMouseLeave={() => setOpenDropdown(null)}
+          >
+            <button
+              className="nav-dropdown-trigger"
+              type="button"
+              aria-expanded={openDropdown === 'services'}
+              aria-controls="services-dropdown"
+              onClick={() => setOpenDropdown('services')}
+            >
+              Services <ChevronDown size={13} aria-hidden="true" />
+            </button>
+            <div className="services-dropdown" id="services-dropdown" aria-label="Hosting services">
+              <div className="mega-dropdown-heading">
+                <span>BUILT FOR YOUR NEXT MOVE</span>
+                <p>Two ways to power what matters.</p>
+              </div>
+              <div className="services-dropdown-grid">
+                {serviceLinks.map(({ title, description, href, icon: Icon }) => (
+                  <a className="service-dropdown-card" href={href} key={href}>
+                    <span className="dropdown-icon"><Icon size={19} aria-hidden="true" /></span>
+                    <span className="dropdown-card-copy"><b>{title}</b><small>{description}</small></span>
+                    <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
             </div>
-          </details>
+          </div>
+          <div
+            className={`nav-dropdown${openDropdown === 'locations' ? ' is-open' : ''}`}
+            onMouseEnter={() => setOpenDropdown('locations')}
+            onMouseLeave={() => setOpenDropdown(null)}
+          >
+            <button
+              className="nav-dropdown-trigger"
+              type="button"
+              aria-expanded={openDropdown === 'locations'}
+              aria-controls="locations-dropdown"
+              onClick={() => setOpenDropdown('locations')}
+            >
+              Locations <ChevronDown size={13} aria-hidden="true" />
+            </button>
+            <div className="locations-dropdown" id="locations-dropdown" aria-label="Hosting locations">
+              <div className="mega-dropdown-heading">
+                <span>OUR INFRASTRUCTURE</span>
+                <p>Find your closest node.</p>
+              </div>
+              {locationLinks.map((location) => (
+                <a className="location-dropdown-link" href="/#locations" key={location.name}>
+                  <span className="location-dropdown-icon"><MapPin size={15} aria-hidden="true" /></span>
+                  <span><b>{location.name}</b><small>{location.hardware}</small></span>
+                  <ArrowRight size={14} aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+          </div>
           {navigation.slice(1).map((item) => (
             <a key={item.href} href={item.href}>{item.label}</a>
           ))}
@@ -108,10 +214,10 @@ export function BamboNavigation() {
         <div className="nav-actions">
           <SitePreferenceControls />
           <a className="client-link" href="https://gp.bambonodes.com" target="_blank" rel="noreferrer">
-            Client Area <ArrowUpRight size={14} aria-hidden="true" />
+            <UserRound size={15} aria-hidden="true" /> Client Area <ArrowUpRight size={13} aria-hidden="true" />
           </a>
           <a className="button button-primary nav-order" href={orderHref}>
-            Order now <ArrowUpRight size={15} aria-hidden="true" />
+            Get started <ArrowRight size={14} aria-hidden="true" />
           </a>
         </div>
         <button
@@ -122,7 +228,7 @@ export function BamboNavigation() {
           aria-controls="mobile-navigation"
           onClick={() => setMenuOpen((open) => !open)}
         >
-          {menuOpen ? <X size={21} /> : <Menu size={21} />}
+          {menuOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>
       <nav
@@ -131,15 +237,18 @@ export function BamboNavigation() {
         aria-label="Mobile navigation"
         aria-hidden={!menuOpen}
       >
-        {navigation.slice(0, 1).map((item) => (
-          <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>
-            {item.label}
-          </a>
-        ))}
+        <a href="/" onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>Home</a>
         <details className="mobile-services-menu" tabIndex={menuOpen ? 0 : -1}>
           <summary>Services <ChevronDown size={14} aria-hidden="true" /></summary>
-          <a href="/minecraft-hosting" onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>Minecraft Server Hosting</a>
-          <a href="/vps-hosting" onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>VPS Hosting</a>
+          {serviceLinks.map(({ title, href }) => (
+            <a href={href} key={href} onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>{title}</a>
+          ))}
+        </details>
+        <details className="mobile-services-menu" tabIndex={menuOpen ? 0 : -1}>
+          <summary>Locations <ChevronDown size={14} aria-hidden="true" /></summary>
+          {locationLinks.map((location) => (
+            <a href="/#locations" key={location.name} onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>{location.name}</a>
+          ))}
         </details>
         {navigation.slice(1).map((item) => (
           <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>
@@ -148,10 +257,10 @@ export function BamboNavigation() {
         ))}
         <SitePreferenceControls mobile />
         <a className="mobile-client" href="https://gp.bambonodes.com" target="_blank" rel="noreferrer" tabIndex={menuOpen ? 0 : -1}>
-          Client Area <ArrowUpRight size={14} aria-hidden="true" />
+          <UserRound size={14} aria-hidden="true" /> Client Area <ArrowUpRight size={14} aria-hidden="true" />
         </a>
         <a className="button button-primary mobile-order" href={orderHref} onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>
-          Order now <ArrowUpRight size={15} aria-hidden="true" />
+          Get started <ArrowRight size={14} aria-hidden="true" />
         </a>
       </nav>
     </header>
