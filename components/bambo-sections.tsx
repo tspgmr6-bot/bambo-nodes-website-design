@@ -25,6 +25,7 @@ import {
   Sparkles,
   Zap,
 } from 'lucide-react'
+import { LocalizedPrice, RegionalPriceNote } from '@/components/site-preferences'
 import {
   amdPlans,
   discordTicketUrl,
@@ -135,9 +136,9 @@ function PlanCard({
         <div><span className="spec-icon"><Database size={15} /></span><span>Storage</span><b>{plan.storage}</b></div>
         {variant === 'amd' && <div><span className="spec-icon"><MapPin size={15} /></span><span>Region</span><b>India · Delhi</b></div>}
       </div>
-      <div className="plan-price"><strong>{plan.price}</strong><span>/ month</span></div>
+      <div className="plan-price"><strong><LocalizedPrice amountInr={plan.priceInr} /></strong><span>/ month</span></div>
       <a className={`button plan-button${plan.popular ? ' button-primary' : ' button-outline'}`} href={href} target="_blank" rel="noreferrer">
-        Order this plan <ArrowUpRight size={15} aria-hidden="true" />
+        Order now <ArrowUpRight size={15} aria-hidden="true" />
       </a>
     </article>
   )
@@ -145,9 +146,12 @@ function PlanCard({
 
 function PlanGrid({ plans, variant }: { plans: HostingPlan[]; variant: 'amd' | 'performance' }) {
   return (
-    <div className={`plan-grid ${variant === 'amd' ? 'amd-grid' : 'performance-grid'}`}>
-      {plans.map((plan) => <PlanCard key={plan.name} plan={plan} variant={variant} />)}
-    </div>
+    <>
+      <div className={`plan-grid ${variant === 'amd' ? 'amd-grid' : 'performance-grid'}`}>
+        {plans.map((plan) => <PlanCard key={plan.name} plan={plan} variant={variant} />)}
+      </div>
+      <RegionalPriceNote />
+    </>
   )
 }
 
@@ -219,7 +223,8 @@ export function HostingIntroSection() {
         <SectionHeading
           eyebrow="HOSTING SERVICES"
           title={<>The right home for <span>your next project.</span></>}
-          description="Explore community-first Minecraft hosting today, or get in touch about the VPS service we are preparing."
+            description="Explore community-first Minecraft hosting and newly available AMD EPYC VPS plans."
+
         />
         <div className="service-intro-grid">
           <article className="service-intro-card service-intro-minecraft">
@@ -231,9 +236,9 @@ export function HostingIntroSection() {
           </article>
           <article className="service-intro-card service-intro-vps">
             <span className="service-intro-icon"><Cpu size={20} aria-hidden="true" /></span>
-            <span className="service-intro-kicker">COMING SOON</span>
+            <span className="service-intro-kicker">AVAILABLE NOW</span>
             <h3>VPS Hosting</h3>
-            <p>Premium virtual server hosting is in preparation. We will publish confirmed specifications and pricing when plans are ready.</p>
+            <p>Choose from five AMD EPYC 7502 configurations with LXC virtualization, NVMe storage, and monthly pricing.</p>
             <a className="button button-secondary" href="/vps-hosting">Discover VPS hosting <ArrowRight size={15} aria-hidden="true" /></a>
           </article>
         </div>

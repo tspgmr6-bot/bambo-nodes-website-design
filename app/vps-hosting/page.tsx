@@ -3,9 +3,9 @@ import { BamboSiteFrame } from '@/components/bambo-site'
 import { VpsHostingContent } from '@/components/vps-hosting-content'
 
 export const metadata: Metadata = {
-  title: 'VPS Hosting — Coming Soon | BAMBO NODES',
+  title: 'VPS Hosting Plans | BAMBO NODES',
   description:
-    'Premium VPS hosting is in preparation. See advertised infrastructure regions, processor details, FAQs, and contact sales without invented plan specifications.',
+    'Compare BAMBO NODES AMD EPYC 7502 VPS plans with LXC virtualization, NVMe storage, Delhi hosting, and regional price display options.',
 }
 
 export default function VpsHostingPage() {

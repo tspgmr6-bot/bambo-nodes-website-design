@@ -1,25 +1,26 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
+import { SitePreferencesProvider } from '@/components/site-preferences'
 import './globals.css'
 
 export const metadata: Metadata = {
   title: 'BAMBO NODES — Minecraft & VPS Hosting',
   description:
-    'Explore BAMBO NODES Minecraft hosting, upcoming VPS hosting, global locations, community rewards, and support.',
+    'Explore BAMBO NODES Minecraft hosting, AMD EPYC VPS plans, global locations, community rewards, and support.',
   applicationName: 'BAMBO NODES',
   generator: 'v0.app',
   openGraph: {
-    title: 'BAMBO NODES — Premium Minecraft Server Hosting',
+    title: 'BAMBO NODES — Minecraft & VPS Hosting',
     description:
-      'Enterprise-grade hardware and reliable infrastructure for your next Minecraft community.',
+      'Premium Minecraft hosting and AMD EPYC VPS plans with Delhi-based NVMe infrastructure.',
     siteName: 'BAMBO NODES',
     type: 'website',
   },
   twitter: {
     card: 'summary',
-    title: 'BAMBO NODES — Premium Minecraft Server Hosting',
+    title: 'BAMBO NODES — Minecraft & VPS Hosting',
     description:
-      'Enterprise-grade hardware and reliable infrastructure for your next Minecraft community.',
+      'Premium Minecraft hosting and AMD EPYC VPS plans with Delhi-based NVMe infrastructure.',
   },
   icons: {
     icon: '/icon.svg',
@@ -39,8 +40,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="antialiased">
-        {children}
-        {process.env.NODE_ENV === 'production' && <Analytics />}
+        <SitePreferencesProvider>
+          {children}
+          {process.env.NODE_ENV === 'production' && <Analytics />}
+        </SitePreferencesProvider>
       </body>
     </html>
   )

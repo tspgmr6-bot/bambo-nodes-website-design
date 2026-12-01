@@ -1,7 +1,9 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import { usePathname } from 'next/navigation'
 import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react'
+import { currencyOptions, languageOptions, useSitePreferences } from '@/components/site-preferences'
 
 const navigation = [
   { label: 'Home', href: '/' },
@@ -9,6 +11,59 @@ const navigation = [
   { label: 'About Us', href: '/#about' },
   { label: 'Support', href: '/#support' },
 ]
+
+function PreferenceDropdown<T extends string>({
+  label,
+  value,
+  options,
+  onSelect,
+}: {
+  label: string
+  value: T
+  options: readonly { code: T; label: string; shortLabel: string; flag: string }[]
+  onSelect: (value: T) => void
+}) {
+  const detailsRef = useRef<HTMLDetailsElement>(null)
+  const selected = options.find((option) => option.code === value) ?? options[0]
+
+  return (
+    <details ref={detailsRef} className="preference-menu">
+      <summary aria-label={`${label}: ${selected.label}`}>
+        <span className={`country-flag country-flag-${selected.flag}`} aria-hidden="true" />
+        <span className="preference-current">{selected.shortLabel}</span>
+        <ChevronDown size={12} aria-hidden="true" />
+      </summary>
+      <div className="preference-options" aria-label={label}>
+        {options.map((option) => (
+          <button
+            key={option.code}
+            className="preference-option"
+            type="button"
+            aria-pressed={option.code === value}
+            onClick={() => {
+              onSelect(option.code)
+              if (detailsRef.current) detailsRef.current.open = false
+            }}
+          >
+            <span className={`country-flag country-flag-${option.flag}`} aria-hidden="true" />
+            <span>{option.label}</span>
+          </button>
+        ))}
+      </div>
+    </details>
+  )
+}
+
+function SitePreferenceControls({ mobile = false }: { mobile?: boolean }) {
+  const { language, setLanguage, currency, setCurrency } = useSitePreferences()
+
+  return (
+    <div className={`site-preference-controls${mobile ? ' mobile-preference-controls' : ' nav-preference-controls'}`}>
+      <PreferenceDropdown label="Language" value={language} options={languageOptions} onSelect={setLanguage} />
+      <PreferenceDropdown label="Price region and currency" value={currency} options={currencyOptions} onSelect={setCurrency} />
+    </div>
+  )
+}
 
 function BrandMark() {
   return (
@@ -28,6 +83,8 @@ function BrandMark() {
 
 export function BamboNavigation() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const pathname = usePathname()
+  const orderHref = pathname.startsWith('/vps-hosting') ? '/vps-hosting#vps-plans' : '/minecraft-hosting#plans'
 
   return (
     <header className="site-header">
@@ -49,10 +106,11 @@ export function BamboNavigation() {
           ))}
         </nav>
         <div className="nav-actions">
+          <SitePreferenceControls />
           <a className="client-link" href="https://gp.bambonodes.com" target="_blank" rel="noreferrer">
             Client Area <ArrowUpRight size={14} aria-hidden="true" />
           </a>
-          <a className="button button-primary nav-order" href="/minecraft-hosting#plans">
+          <a className="button button-primary nav-order" href={orderHref}>
             Order now <ArrowUpRight size={15} aria-hidden="true" />
           </a>
         </div>
@@ -88,11 +146,12 @@ export function BamboNavigation() {
             {item.label}
           </a>
         ))}
+        <SitePreferenceControls mobile />
         <a className="mobile-client" href="https://gp.bambonodes.com" target="_blank" rel="noreferrer" tabIndex={menuOpen ? 0 : -1}>
           Client Area <ArrowUpRight size={14} aria-hidden="true" />
         </a>
-        <a className="button button-primary mobile-order" href="/minecraft-hosting#plans" onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>
-          Explore plans <ArrowUpRight size={15} aria-hidden="true" />
+        <a className="button button-primary mobile-order" href={orderHref} onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>
+          Order now <ArrowUpRight size={15} aria-hidden="true" />
         </a>
       </nav>
     </header>
