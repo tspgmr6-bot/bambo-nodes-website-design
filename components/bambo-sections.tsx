@@ -214,12 +214,11 @@ export function PerformancePlansSection() {
           <div className="processor-note processor-note-purple"><span className="processor-dot" /><div><small>PROCESSOR</small><b>AMD EPYC 9</b><span>India · Mumbai</span></div></div>
         </div>
         <PlanGrid plans={performancePlans} variant="performance" />
-        <div className="performance-benefits" aria-label="Performance plan benefits">
+        <div className="performance-benefits" aria-label="Performance plan guarantees and support">
+          <span><ShieldCheck size={15} aria-hidden="true" /><b>99.9% uptime guarantee</b></span>
+          <span><Database size={15} aria-hidden="true" /><b>No data loss guarantee</b></span>
           <span><Headphones size={15} aria-hidden="true" /><b>24/7 support</b></span>
-          <span><HardDrive size={15} aria-hidden="true" /><b>SSD storage</b></span>
-          <span><Cpu size={15} aria-hidden="true" /><b>AMD EPYC 9</b></span>
         </div>
-        <div className="performance-footnote"><ShieldCheck size={16} /> Uptime is presented as a target, not an SLA-backed guarantee.</div>
       </div>
     </section>
   )
