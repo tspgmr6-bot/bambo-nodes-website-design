@@ -26,6 +26,7 @@ import {
   Zap,
 } from 'lucide-react'
 import { LocalizedPrice, RegionalPriceNote } from '@/components/site-preferences'
+import { BrandLogo } from '@/components/brand-logo'
 import {
   amdPlans,
   discordTicketUrl,
@@ -404,7 +405,7 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="page-shell">
         <div className="footer-main">
-          <div className="footer-brand"><a className="brand-mark" href="/#home" aria-label="Bambo Nodes home"><span className="brand-symbol" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><path d="M18 3 32 11v14L18 33 4 25V11L18 3Z" stroke="currentColor" strokeWidth="1.5"/><path d="m18 3 14 8-14 8-14-8 14-8Z" fill="currentColor" fillOpacity=".2"/><path d="M18 19v14m0-14L4 11m14 8 14-8" stroke="currentColor" strokeWidth="1.5"/></svg></span><span className="brand-name">BAMBO<span>NODES</span></span></a><p>Serious server hardware.<br />A better home for your next world.</p><a className="footer-discord" href={orderUrls.discord} target="_blank" rel="noreferrer"><span className="support-live-dot" /> Find us on Discord <ArrowUpRight size={14} /></a></div>
+          <div className="footer-brand"><BrandLogo /><p>Serious server hardware.<br />A better home for your next world.</p><a className="footer-discord" href={orderUrls.discord} target="_blank" rel="noreferrer"><span className="support-live-dot" /> Find us on Discord <ArrowUpRight size={14} /></a></div>
           <div className="footer-links"><div><b>EXPLORE</b><a href="/minecraft-hosting">Minecraft hosting</a><a href="/vps-hosting">VPS hosting</a><a href="/#locations">Locations</a><a href="/invite-rewards">Invite rewards</a></div><div><b>COMPANY</b><a href="/#about">About us</a><a href="/#support">Support</a><a href="/#legal">Terms of service</a><a href="/#legal">Privacy policy</a><a href="/#legal">Refund policy</a></div></div>
         </div>
         <div className="legal-note" id="legal"><ShieldCheck size={15} /><p>For current Terms of Service, Privacy Policy, and Refund Policy details, please contact us through the official Discord support ticket channel.</p><a href={discordTicketUrl} target="_blank" rel="noreferrer">Contact support <ArrowUpRight size={13} /></a></div>

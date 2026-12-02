@@ -14,6 +14,7 @@ import {
   X,
 } from 'lucide-react'
 import { currencyOptions, languageOptions, useSitePreferences } from '@/components/site-preferences'
+import { BrandLogo } from '@/components/brand-logo'
 
 const navigation = [
   { label: 'Home', href: '/' },
@@ -96,21 +97,6 @@ function SitePreferenceControls({ mobile = false }: { mobile?: boolean }) {
   )
 }
 
-function BrandMark() {
-  return (
-    <a href="/#home" className="brand-mark" aria-label="Bambo Nodes home">
-      <span className="brand-symbol" aria-hidden="true">
-        <svg viewBox="0 0 36 36" fill="none">
-          <path d="M18 3 32 11v14L18 33 4 25V11L18 3Z" stroke="currentColor" strokeWidth="1.5" />
-          <path d="m18 3 14 8-14 8-14-8 14-8Z" fill="currentColor" fillOpacity=".2" />
-          <path d="M18 19v14m0-14L4 11m14 8 14-8" stroke="currentColor" strokeWidth="1.5" />
-          <path d="m12 14 6 3.5 6-3.5M12 22l6 3.5 6-3.5" stroke="currentColor" strokeWidth="1.5" />
-        </svg>
-      </span>
-      <span className="brand-name">BAMBO<span>NODES</span></span>
-    </a>
-  )
-}
 
 export function BamboNavigation() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -143,7 +129,7 @@ export function BamboNavigation() {
   return (
     <header ref={headerRef} className="site-header">
       <div className="nav-shell page-shell">
-        <BrandMark />
+        <BrandLogo />
         <nav className="desktop-nav" aria-label="Main navigation">
           <a href="/">Home</a>
           <div
