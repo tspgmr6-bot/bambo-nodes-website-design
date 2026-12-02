@@ -100,6 +100,44 @@
   button { font: inherit; }
 }
 
+.client-auth-wrap { padding: 90px 20px 110px; display: flex; justify-content: center; background: radial-gradient(ellipse at 50% 15%, #10251b 0%, transparent 55%); }
+.client-auth-card { width: min(100%, 460px); padding: 36px; border: 1px solid var(--border); border-radius: 18px; background: #101713; }
+.client-icon { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--green); border: 1px solid #24513a; border-radius: 12px; background: #14281d; }
+.client-eyebrow { color: var(--green); font-size: 11px; font-weight: 700; letter-spacing: .15em; margin: 24px 0 10px; }
+.client-auth-card h1, .client-dashboard h1 { font-family: 'Outfit', sans-serif; font-size: clamp(32px, 5vw, 46px); font-weight: 700; letter-spacing: -.04em; line-height: 1.1; }
+.client-subtitle { color: var(--muted-copy); margin-top: 10px; line-height: 1.6; }
+.client-tabs { display: flex; gap: 6px; margin: 28px 0; padding: 4px; background: #090f0c; border-radius: 10px; }
+.client-tabs button { flex: 1; border: 0; border-radius: 7px; padding: 10px; color: #a1ada5; cursor: pointer; }
+.client-tabs button.active { background: #1c2b21; color: white; }
+.client-form { display: grid; gap: 18px; }
+.client-form label { display: grid; gap: 8px; font-size: 13px; font-weight: 600; color: #dce7df; }
+.client-form input { width: 100%; background: #090f0c; color: white; border: 1px solid #314238; border-radius: 8px; padding: 12px; }
+.client-form input:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.client-hint { color: var(--muted-copy); font-size: 12px; margin-top: -10px; }
+.client-error { color: #ffa6a6; font-size: 13px; }
+.client-submit { width: 100%; justify-content: center; margin-top: 4px; }
+.client-submit:disabled { opacity: .65; cursor: wait; }
+.client-dashboard { padding-top: 78px; padding-bottom: 100px; min-height: 60vh; }
+.client-dashboard-top, .client-section-heading, .client-server-head { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.client-dashboard-top .client-eyebrow { margin-top: 0; }
+.client-sign-out { display: inline-flex; gap: 8px; align-items: center; border: 1px solid var(--border); border-radius: 9px; padding: 10px 14px; color: #dce7df; cursor: pointer; }
+.client-section-heading { margin: 70px 0 20px; }
+.client-section-heading .client-eyebrow { margin: 0 0 8px; }
+.client-section-heading h2 { font-size: 25px; font-weight: 700; }
+.client-section-heading h2 span { color: var(--muted-copy); font-size: 14px; }
+.client-section-heading a, .client-support-link { display: inline-flex; align-items: center; gap: 8px; color: var(--green); font-size: 13px; font-weight: 600; }
+.client-empty, .client-server { border: 1px solid var(--border); background: #101713; border-radius: 16px; padding: 30px; }
+.client-empty { text-align: center; padding: 60px 24px; }
+.client-empty h3, .client-server h3 { margin-top: 18px; font-size: 20px; font-weight: 700; }
+.client-empty p, .client-server > p { color: var(--muted-copy); margin: 8px 0 24px; line-height: 1.6; }
+.client-server-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+.client-status { color: #a7e7bd; background: #1a3323; padding: 6px 10px; border-radius: 100px; font-size: 12px; text-transform: capitalize; }
+.client-server dl { border-top: 1px solid var(--border); margin: 24px 0; padding-top: 10px; }
+.client-server dl div { display: flex; justify-content: space-between; gap: 20px; padding: 9px 0; font-size: 13px; }
+.client-server dt { color: var(--muted-copy); }.client-server dd { text-align: right; overflow-wrap: anywhere; }
+.client-dashboard-note { color: var(--muted-copy); font-size: 13px; margin-top: 28px; }.client-dashboard-note a { color: var(--green); }
+@media (max-width: 600px) { .client-auth-card { padding: 25px; }.client-dashboard-top { align-items: flex-start; flex-direction: column; }.client-section-heading { align-items: flex-start; } }
+
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .section-heading, .service-intro-card, .location-card, .plan-card, .about-layout, .support-panel {

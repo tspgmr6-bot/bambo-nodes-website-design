@@ -196,7 +196,7 @@ export function BamboNavigation() {
         </nav>
         <div className="nav-actions">
           <SitePreferenceControls />
-          <a className="button button-primary nav-order" href="https://gp.bambonodes.com" target="_blank" rel="noreferrer">
+          <a className="button button-primary nav-order" href="/client-area">
             <UserRound size={15} aria-hidden="true" /> Client Area <ArrowUpRight size={13} aria-hidden="true" />
           </a>
         </div>
@@ -236,7 +236,7 @@ export function BamboNavigation() {
           </a>
         ))}
         <SitePreferenceControls mobile />
-        <a className="button button-primary mobile-order" href="https://gp.bambonodes.com" target="_blank" rel="noreferrer" onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>
+        <a className="button button-primary mobile-order" href="/client-area" onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>
           <UserRound size={14} aria-hidden="true" /> Client Area <ArrowUpRight size={14} aria-hidden="true" />
         </a>
       </nav>
