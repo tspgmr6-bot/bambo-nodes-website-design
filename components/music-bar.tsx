@@ -3,6 +3,39 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { ArrowUpRight, ChevronDown, Music2, Pause, Play, Trash2, X } from 'lucide-react'
 
+type YouTubeSource = { videoId?: string; playlistId?: string }
+
+function parseYouTubeUrl(url: URL): YouTubeSource | null {
+  const hostname = url.hostname.toLowerCase()
+  const youtubeHosts = ['youtube.com', 'www.youtube.com', 'm.youtube.com', 'music.youtube.com', 'youtube-nocookie.com', 'www.youtube-nocookie.com']
+  if (hostname !== 'youtu.be' && !youtubeHosts.includes(hostname)) return null
+
+  const parts = url.pathname.split('/').filter(Boolean)
+  const videoId = hostname === 'youtu.be'
+    ? parts[0]
+    : url.pathname === '/watch'
+      ? url.searchParams.get('v')
+      : ['embed', 'shorts', 'live'].includes(parts[0]) ? parts[1] : undefined
+  const playlistId = url.searchParams.get('list')
+  const validVideo = videoId && /^[\w-]{11}$/.test(videoId) ? videoId : undefined
+  const validPlaylist = playlistId && /^[\w-]+$/.test(playlistId) ? playlistId : undefined
+  if (videoId && !validVideo) return {}
+  return { videoId: validVideo, playlistId: validPlaylist }
+}
+
+function YouTubePlayer({ source, onClear }: { source: YouTubeSource; onClear: () => void }) {
+  const params = new URLSearchParams({ playsinline: '1' })
+  if (source.playlistId) params.set('list', source.playlistId)
+  const embedUrl = `https://www.youtube-nocookie.com/embed/${source.videoId || 'videoseries'}?${params}`
+
+  return (
+    <section className="music-youtube" aria-label="YouTube music player">
+      <div className="music-youtube-heading"><strong>YouTube player</strong><button type="button" className="music-action" onClick={onClear} aria-label="Close YouTube player and clear music"><X size={16} /></button></div>
+      <iframe title="YouTube music player" src={embedUrl} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
+    </section>
+  )
+}
+
 export function MusicBar() {
   const audioRef = useRef<HTMLAudioElement>(null)
   const [open, setOpen] = useState(false)
@@ -10,6 +43,7 @@ export function MusicBar() {
   const [name, setName] = useState('')
   const [track, setTrack] = useState('')
   const [playing, setPlaying] = useState(false)
+  const [youtube, setYoutube] = useState<YouTubeSource | null>(null)
   const [error, setError] = useState('')
 
   async function playTrack(event: FormEvent<HTMLFormElement>) {
@@ -19,11 +53,29 @@ export function MusicBar() {
       parsed = new URL(url.trim())
       if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') throw new Error('Invalid URL')
     } catch {
-      setError('Please enter a valid direct audio URL.')
+      setError('Please enter a valid YouTube or direct audio URL.')
       return
     }
+
+    const source = parseYouTubeUrl(parsed)
+    if (source) {
+      if (!source.videoId && !source.playlistId) {
+        setError('Please use a YouTube video or playlist link.')
+        return
+      }
+      const audio = audioRef.current
+      if (audio) { audio.pause(); audio.removeAttribute('src'); audio.load() }
+      setPlaying(false)
+      setYoutube(source)
+      setTrack(name.trim() || (source.playlistId && !source.videoId ? 'YouTube playlist' : 'YouTube music'))
+      setError('')
+      setOpen(false)
+      return
+    }
+
     const audio = audioRef.current
     if (!audio) return
+    setYoutube(null)
     audio.src = parsed.href
     setTrack(name.trim() || parsed.pathname.split('/').pop() || 'Your music')
     setError('')
@@ -48,7 +100,7 @@ export function MusicBar() {
   function clearTrack() {
     const audio = audioRef.current
     if (audio) { audio.pause(); audio.removeAttribute('src'); audio.load() }
-    setTrack(''); setUrl(''); setName(''); setPlaying(false); setError('')
+    setYoutube(null); setTrack(''); setUrl(''); setName(''); setPlaying(false); setError('')
   }
 
   return (
@@ -59,21 +111,22 @@ export function MusicBar() {
           <button className="music-open" type="button" aria-expanded={open} aria-controls="music-settings" onClick={() => setOpen(!open)}>
             <span>{track || 'Enjoy music while visiting'}</span><ChevronDown size={13} aria-hidden="true" />
           </button>
-          {track && <><button type="button" className="music-action" onClick={togglePlayback} aria-label={playing ? 'Pause music' : 'Play music'}>{playing ? <Pause size={14} /> : <Play size={14} />}</button><button type="button" className="music-action" onClick={clearTrack} aria-label="Clear music"><Trash2 size={14} /></button></>}
+          {track && <>{!youtube && <button type="button" className="music-action" onClick={togglePlayback} aria-label={playing ? 'Pause music' : 'Play music'}>{playing ? <Pause size={14} /> : <Play size={14} />}</button>}<button type="button" className="music-action" onClick={clearTrack} aria-label="Clear music"><Trash2 size={14} /></button></>}
         </div>
         <a className="music-panel-link" href="https://gp.bambonodes.com" target="_blank" rel="noopener noreferrer">Visit our Game Panel <ArrowUpRight size={13} aria-hidden="true" /></a>
       </div>
       <audio ref={audioRef} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onError={() => { if (audioRef.current?.getAttribute('src')) { setError('Could not play this link. Use a direct, publicly accessible audio file.'); setOpen(true) } }} />
+      {youtube && <YouTubePlayer source={youtube} onClear={clearTrack} />}
       {open && <div className="music-popover" id="music-settings">
         <div className="music-popover-heading"><div><strong>Your music</strong><span>Bring your own soundtrack.</span></div><button type="button" className="music-action" aria-label="Close music settings" onClick={() => setOpen(false)}><X size={16} /></button></div>
-        <p className="music-instructions">1. Copy a direct link to an audio file (MP3, WAV or OGG). 2. Paste it below and press Play. You can change or clear it anytime. YouTube and Spotify page links are not supported.</p>
+        <p className="music-instructions">Paste a YouTube video or playlist link, or a direct audio file link (MP3, WAV or OGG). For YouTube, use the player that appears to start playback. Spotify links are not supported.</p>
         <form onSubmit={playTrack} className="music-form">
-          <label htmlFor="music-url">Audio link</label>
-          <input id="music-url" type="url" placeholder="https://example.com/song.mp3" value={url} onChange={(event) => setUrl(event.target.value)} required />
+          <label htmlFor="music-url">YouTube or audio link</label>
+          <input id="music-url" type="url" placeholder="https://youtube.com/watch?v=..." value={url} onChange={(event) => setUrl(event.target.value)} required />
           <label htmlFor="music-name">Music name <span>(optional)</span></label>
           <input id="music-name" type="text" maxLength={80} placeholder="Name your track" value={name} onChange={(event) => setName(event.target.value)} />
           {error && <p className="music-error" role="alert">{error}</p>}
-          <div className="music-form-actions"><button type="submit"><Play size={13} aria-hidden="true" /> {track ? 'Change & play' : 'Play music'}</button>{track && <button type="button" className="music-clear" onClick={clearTrack}>Clear</button>}</div>
+          <div className="music-form-actions"><button type="submit"><Play size={13} aria-hidden="true" /> {track ? 'Change music' : 'Add music'}</button>{track && <button type="button" className="music-clear" onClick={clearTrack}>Clear</button>}</div>
         </form>
       </div>}
     </div>
