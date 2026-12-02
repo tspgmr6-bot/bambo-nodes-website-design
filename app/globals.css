@@ -1119,9 +1119,16 @@ button, .desktop-nav, .mobile-nav, .button, .client-link { font-family: 'Sora', 
 .music-open:hover, .music-action:hover, .music-panel-link:hover { color: #fff; }
 .music-panel-link { display: inline-flex; align-items: center; gap: 4px; flex: none; color: #d9ece0; font-size: 10px; font-weight: 650; }
  .music-youtube { position: fixed; right: 16px; bottom: 16px; width: min(340px, calc(100vw - 32px)); padding: 10px; border: 1px solid #345341; border-radius: 12px; background: #101b15; box-shadow: 0 16px 48px #0009; color: #e5f1e9; }
- .music-youtube-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 2px 2px 10px; font-size: 11px; }
- .music-youtube iframe { display: block; width: 100%; height: 200px; border: 0; }
- .music-popover { position: absolute; top: calc(100% + 6px); left: max(24px, calc((100% - 1240px) / 2)); width: min(340px, calc(100vw - 32px)); padding: 18px; border: 1px solid #345341; border-radius: 12px; background: #101b15; box-shadow: 0 16px 48px #0009; color: #e5f1e9; }
+.music-youtube-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 2px 2px 10px; font-size: 11px; }
+.music-youtube iframe { display: block; width: 100%; height: 200px; border: 0; }
+.music-youtube-with-lyrics { left: 16px; right: auto; }
+.music-lyrics { position: fixed; right: 16px; bottom: 16px; width: min(280px, calc(100vw - 32px)); max-height: min(400px, 55vh); overflow-y: auto; padding: 18px; border: 1px solid #345341; border-radius: 12px; background: #101b15; box-shadow: 0 16px 48px #0009; color: #e5f1e9; }
+.music-lyrics-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid #345341; }
+.music-lyrics-heading div { display: flex; min-width: 0; flex-direction: column; gap: 5px; }
+.music-lyrics-heading span { color: #8be9bd; font-size: 9px; font-weight: 700; letter-spacing: .12em; }
+.music-lyrics-heading strong { overflow-wrap: anywhere; font-size: 13px; }
+.music-lyrics-text { margin: 14px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; color: #c9dcd0; font-size: 12px; line-height: 1.8; }
+.music-popover { position: absolute; top: calc(100% + 6px); left: max(24px, calc((100% - 1240px) / 2)); width: min(340px, calc(100vw - 32px)); max-height: calc(100vh - 52px); overflow-y: auto; padding: 18px; border: 1px solid #345341; border-radius: 12px; background: #101b15; box-shadow: 0 16px 48px #0009; color: #e5f1e9; }
 .music-popover-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .music-popover-heading div { display: flex; flex-direction: column; gap: 4px; }
 .music-popover-heading strong { font-size: 14px; }
@@ -1130,10 +1137,15 @@ button, .desktop-nav, .mobile-nav, .button, .client-link { font-family: 'Sora', 
 .music-form { display: flex; flex-direction: column; gap: 7px; }
 .music-form label { font-size: 10px; font-weight: 700; }
 .music-form label span { color: #9baca1; font-weight: 400; }
-.music-form input { width: 100%; min-height: 36px; padding: 8px 10px; border: 1px solid #365040; border-radius: 6px; background: #0a120d; color: #f1f8f3; font: inherit; font-size: 11px; }
-.music-form input:focus-visible, .music-open:focus-visible, .music-action:focus-visible, .music-form button:focus-visible { outline: 2px solid #8be9bd; outline-offset: 2px; }
+.music-form input:not([type='checkbox']), .music-form textarea { width: 100%; min-height: 36px; padding: 8px 10px; border: 1px solid #365040; border-radius: 6px; background: #0a120d; color: #f1f8f3; font: inherit; font-size: 11px; }
+.music-form textarea { resize: vertical; line-height: 1.5; }
+.music-form .music-lyrics-toggle { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-size: 11px; cursor: pointer; }
+.music-lyrics-toggle input { width: 15px; height: 15px; accent-color: #83e8b6; }
+.music-lyrics-hint { color: #aabbb0; font-size: 10px; line-height: 1.5; }
+.music-form input:focus-visible, .music-form textarea:focus-visible, .music-open:focus-visible, .music-action:focus-visible, .music-form button:focus-visible { outline: 2px solid #8be9bd; outline-offset: 2px; }
 .music-form-actions { display: flex; gap: 8px; margin-top: 5px; }
 .music-form-actions button { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border: 0; border-radius: 6px; background: #83e8b6; color: #0a1b10; font-size: 10px; font-weight: 700; cursor: pointer; }
 .music-form-actions .music-clear { border: 1px solid #365040; background: transparent; color: #d6e7dc; }
 .music-error { color: #ffb8af; font-size: 11px; line-height: 1.5; }
+@media (max-width: 700px) { .music-youtube-with-lyrics { left: auto; right: 16px; } .music-lyrics-with-youtube { bottom: 286px; max-height: min(220px, 30vh); } }
 @media (max-width: 580px) { .music-topbar-inner { width: calc(100% - 24px); } .music-open, .music-panel-link { font-size: 9px; } .music-popover { left: 12px; } }
