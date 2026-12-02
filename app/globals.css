@@ -100,6 +100,24 @@
   button { font: inherit; }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .section-heading, .service-intro-card, .location-card, .plan-card, .about-layout, .support-panel {
+      animation: reveal-on-scroll both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+    @keyframes reveal-on-scroll {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
 .page-shell { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
 .announcement-bar { min-height: 34px; display: flex; align-items: center; justify-content: center; gap: 9px; padding: 7px 18px; background: #0d1510; color: #9aa89e; font-size: 10px; letter-spacing: .035em; text-align: center; }
 .announcement-bar > .live-dot { width: 6px; height: 6px; }

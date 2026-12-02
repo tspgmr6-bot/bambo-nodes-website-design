@@ -70,7 +70,7 @@ function SectionHeading({
 
 export function HeroSection({ variant = 'home' }: { variant?: 'home' | 'minecraft' }) {
   const isMinecraft = variant === 'minecraft'
-  const primaryHref = isMinecraft ? '#plans' : '/services'
+  const primaryHref = isMinecraft ? '#plans' : '#services'
 
   return (
     <section className={`hero-section${isMinecraft ? ' hero-section-minecraft' : ' hero-section-home'}`} id="home">
@@ -306,7 +306,7 @@ export function LocationsSection() {
                 <h3>{location.country}</h3>
                 <div className="location-processor"><Cpu size={14} /><span>{location.processor}</span></div>
                 {location.country === 'India' ? (
-                  <a className="text-link" href="/services">View our services <ArrowRight size={15} /></a>
+                  <a className="text-link" href="/#services">View our services <ArrowRight size={15} /></a>
                 ) : (
                   <a className="text-link" href={discordTicketUrl} target="_blank" rel="noreferrer">Ask about this location <ArrowUpRight size={15} /></a>
                 )}

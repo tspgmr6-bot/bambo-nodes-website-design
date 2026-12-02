@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { usePathname } from 'next/navigation'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -116,13 +115,7 @@ function BrandMark() {
 export function BamboNavigation() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [openDropdown, setOpenDropdown] = useState<'services' | 'locations' | null>(null)
-  const pathname = usePathname()
   const headerRef = useRef<HTMLElement>(null)
-  const orderHref = pathname.startsWith('/vps-hosting')
-    ? '/vps-hosting#vps-plans'
-    : pathname.startsWith('/minecraft-hosting')
-      ? '/minecraft-hosting#plans'
-      : '/services'
 
   useEffect(() => {
     function handlePointerDown(event: PointerEvent) {
@@ -217,11 +210,8 @@ export function BamboNavigation() {
         </nav>
         <div className="nav-actions">
           <SitePreferenceControls />
-          <a className="client-link" href="https://gp.bambonodes.com" target="_blank" rel="noreferrer">
+          <a className="button button-primary nav-order" href="https://gp.bambonodes.com" target="_blank" rel="noreferrer">
             <UserRound size={15} aria-hidden="true" /> Client Area <ArrowUpRight size={13} aria-hidden="true" />
-          </a>
-          <a className="button button-primary nav-order" href={orderHref}>
-            Get started <ArrowRight size={14} aria-hidden="true" />
           </a>
         </div>
         <button
@@ -260,11 +250,8 @@ export function BamboNavigation() {
           </a>
         ))}
         <SitePreferenceControls mobile />
-        <a className="mobile-client" href="https://gp.bambonodes.com" target="_blank" rel="noreferrer" tabIndex={menuOpen ? 0 : -1}>
+        <a className="button button-primary mobile-order" href="https://gp.bambonodes.com" target="_blank" rel="noreferrer" onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>
           <UserRound size={14} aria-hidden="true" /> Client Area <ArrowUpRight size={14} aria-hidden="true" />
-        </a>
-        <a className="button button-primary mobile-order" href={orderHref} onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>
-          Get started <ArrowRight size={14} aria-hidden="true" />
         </a>
       </nav>
     </header>
