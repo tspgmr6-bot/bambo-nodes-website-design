@@ -4,6 +4,7 @@ import { useState, type FormEvent } from 'react'
 import { useRouter } from 'next/navigation'
 import { ArrowRight, LockKeyhole } from 'lucide-react'
 import { authClient } from '@/lib/auth-client'
+import { discordTicketUrl } from '@/lib/bambo-config'
 
 export function ClientAuthForm() {
   const [mode, setMode] = useState<'sign-in' | 'sign-up'>('sign-in')
@@ -49,6 +50,7 @@ export function ClientAuthForm() {
       <label>Email address<input type="email" value={email} onChange={(event) => setEmail(event.target.value)} required maxLength={254} autoComplete="email" /></label>
       <label>Password<input type="password" value={password} onChange={(event) => setPassword(event.target.value)} required minLength={8} maxLength={128} autoComplete={mode === 'sign-in' ? 'current-password' : 'new-password'} /></label>
       {mode === 'sign-up' && <p className="client-hint">Use at least 8 characters.</p>}
+      {mode === 'sign-in' && <a className="client-forgot-link" href={discordTicketUrl} target="_blank" rel="noopener noreferrer">Forgot password? Contact support</a>}
       {error && <p className="client-error" role="alert">{error}</p>}
       <button className="button button-primary client-submit" type="submit" disabled={busy}>{busy ? 'Please wait…' : mode === 'sign-in' ? 'Sign in' : 'Create account'} <ArrowRight size={16} aria-hidden="true" /></button>
     </form>

@@ -114,6 +114,9 @@
 .client-form input { width: 100%; background: #090f0c; color: white; border: 1px solid #314238; border-radius: 8px; padding: 12px; }
 .client-form input:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 .client-hint { color: var(--muted-copy); font-size: 12px; margin-top: -10px; }
+.client-forgot-link { justify-self: end; color: #a7e7bd; font-size: 12px; font-weight: 600; margin-top: -8px; }
+.client-forgot-link:hover { text-decoration: underline; }
+.client-forgot-link:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
 .client-error { color: #ffa6a6; font-size: 13px; }
 .client-submit { width: 100%; justify-content: center; margin-top: 4px; }
 .client-submit:disabled { opacity: .65; cursor: wait; }
@@ -165,8 +168,8 @@
 .site-header { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid rgb(179 201 187 / 8%); background: rgb(8 11 10 / 91%); backdrop-filter: blur(18px); }
 .nav-shell { height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 25px; }
 .brand-mark { display: inline-flex; align-items: center; gap: 10px; flex: 0 0 auto; }
-.brand-logo { display: block; width: 68px; height: 68px; object-fit: contain; mix-blend-mode: screen; }
-.footer-brand .brand-logo { width: 96px; height: 96px; }
+.brand-logo { display: block; width: 104px; height: 62px; }
+.footer-brand .brand-logo { width: 142px; height: 84px; }
 .brand-symbol { display: grid; place-items: center; width: 34px; height: 34px; color: var(--green); }
 .brand-symbol svg { width: 100%; height: 100%; }
 .brand-name { color: #f2f6f3; font-size: 13px; letter-spacing: .13em; font-weight: 780; white-space: nowrap; }
