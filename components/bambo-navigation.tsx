@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -131,7 +132,7 @@ export function BamboNavigation() {
       <div className="nav-shell page-shell">
         <BrandLogo />
         <nav className="desktop-nav" aria-label="Main navigation">
-          <a href="/">Home</a>
+          <Link href="/">Home</Link>
           <div
             className={`nav-dropdown${openDropdown === 'services' ? ' is-open' : ''}`}
             onMouseEnter={() => setOpenDropdown('services')}
@@ -153,11 +154,11 @@ export function BamboNavigation() {
               </div>
               <div className="services-dropdown-grid">
                 {serviceLinks.map(({ title, description, href, icon: Icon }) => (
-                  <a className="service-dropdown-card" href={href} key={href}>
+                  <Link className="service-dropdown-card" href={href} key={href}>
                     <span className="dropdown-icon"><Icon size={19} aria-hidden="true" /></span>
                     <span className="dropdown-card-copy"><b>{title}</b><small>{description}</small></span>
                     <ArrowUpRight size={15} aria-hidden="true" />
-                  </a>
+                  </Link>
                 ))}
               </div>
             </div>
@@ -182,23 +183,23 @@ export function BamboNavigation() {
                 <p>Find your closest node.</p>
               </div>
               {locationLinks.map((location) => (
-                <a className="location-dropdown-link" href="/#locations" key={location.name}>
+                <Link className="location-dropdown-link" href="/#locations" key={location.name}>
                   <span className="location-dropdown-icon"><MapPin size={15} aria-hidden="true" /></span>
                   <span><b>{location.name}</b><small>{location.hardware}</small></span>
                   <ArrowRight size={14} aria-hidden="true" />
-                </a>
+                </Link>
               ))}
             </div>
           </div>
           {navigation.slice(1).map((item) => (
-            <a key={item.href} href={item.href}>{item.label}</a>
+            <Link key={item.href} href={item.href}>{item.label}</Link>
           ))}
         </nav>
         <div className="nav-actions">
           <SitePreferenceControls />
-          <a className="button button-primary nav-order" href="/client-area">
+          <Link className="button button-primary nav-order" href="/client-area">
             <UserRound size={15} aria-hidden="true" /> Client Area <ArrowUpRight size={13} aria-hidden="true" />
-          </a>
+          </Link>
         </div>
         <button
           className="menu-toggle"
@@ -217,28 +218,28 @@ export function BamboNavigation() {
         aria-label="Mobile navigation"
         aria-hidden={!menuOpen}
       >
-        <a href="/" onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>Home</a>
+        <Link href="/" onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>Home</Link>
         <details className="mobile-services-menu" tabIndex={menuOpen ? 0 : -1}>
           <summary>Services <ChevronDown size={14} aria-hidden="true" /></summary>
           {serviceLinks.map(({ title, href }) => (
-            <a href={href} key={href} onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>{title}</a>
+            <Link href={href} key={href} onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>{title}</Link>
           ))}
         </details>
         <details className="mobile-services-menu" tabIndex={menuOpen ? 0 : -1}>
           <summary>Locations <ChevronDown size={14} aria-hidden="true" /></summary>
           {locationLinks.map((location) => (
-            <a href="/#locations" key={location.name} onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>{location.name}</a>
+            <Link href="/#locations" key={location.name} onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>{location.name}</Link>
           ))}
         </details>
         {navigation.slice(1).map((item) => (
-          <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>
+          <Link key={item.href} href={item.href} onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>
             {item.label}
-          </a>
+          </Link>
         ))}
         <SitePreferenceControls mobile />
-        <a className="button button-primary mobile-order" href="/client-area" onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>
+        <Link className="button button-primary mobile-order" href="/client-area" onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>
           <UserRound size={14} aria-hidden="true" /> Client Area <ArrowUpRight size={14} aria-hidden="true" />
-        </a>
+        </Link>
       </nav>
     </header>
   )

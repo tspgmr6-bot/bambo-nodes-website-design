@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import Link from 'next/link'
 import type { ReactNode } from 'react'
 import {
   ArrowDown,
@@ -198,7 +199,7 @@ export function AmdPlansSection() {
 export function PerformancePlansSection() {
   return (
     <section className="performance-section section-space" id="performance">
-      <div className="page-shell">
+      <div className="page-shell" id="plans">
         <div className="section-meta-row">
           <SectionHeading
             eyebrow="PERFORMANCE MC SERVER PLANS"
@@ -241,13 +242,13 @@ export function HostingIntroSection() {
             <div className="service-card-copy">
               <span className="service-intro-kicker"><span className="service-status-dot" /> MINECRAFT SERVER HOSTING</span>
               <h3>Your world,<br /><span>your rules.</span></h3>
-              <p>High-performance Minecraft hosting with AMD EPYC and Performance plans for worlds that deserve a dependable home.</p>
+              <p>High-performance Minecraft hosting with Performance plans for worlds that deserve a dependable home.</p>
               <div className="service-feature-list">
                 <span><Cpu size={14} aria-hidden="true" /> Purpose-built plan tiers</span>
                 <span><HardDrive size={14} aria-hidden="true" /> NVMe and SSD storage</span>
                 <span><Headphones size={14} aria-hidden="true" /> Community-first support</span>
               </div>
-              <a className="button button-primary" href="/minecraft-hosting">Explore Minecraft plans <ArrowRight size={15} aria-hidden="true" /></a>
+              <Link className="button button-primary" href="/minecraft-hosting">Explore Minecraft plans <ArrowRight size={15} aria-hidden="true" /></Link>
             </div>
             <div className="service-card-visual service-card-visual-minecraft" aria-hidden="true">
               <div className="service-visual-grid" />
@@ -265,7 +266,7 @@ export function HostingIntroSection() {
                 <span><HardDrive size={14} aria-hidden="true" /> NVMe SSD storage</span>
                 <span><MapPin size={14} aria-hidden="true" /> Delhi, India location</span>
               </div>
-              <a className="button button-secondary" href="/vps-hosting">Discover VPS hosting <ArrowRight size={15} aria-hidden="true" /></a>
+              <Link className="button button-secondary" href="/vps-hosting">Discover VPS hosting <ArrowRight size={15} aria-hidden="true" /></Link>
             </div>
             <div className="service-card-visual service-card-visual-vps" aria-hidden="true">
               <div className="service-visual-grid" />
@@ -406,7 +407,7 @@ export function SiteFooter() {
       <div className="page-shell">
         <div className="footer-main">
           <div className="footer-brand"><BrandLogo /><p>Serious server hardware.<br />A better home for your next world.</p><a className="footer-discord" href={orderUrls.discord} target="_blank" rel="noreferrer"><span className="support-live-dot" /> Find us on Discord <ArrowUpRight size={14} /></a></div>
-          <div className="footer-links"><div><b>EXPLORE</b><a href="/minecraft-hosting">Minecraft hosting</a><a href="/vps-hosting">VPS hosting</a><a href="/#locations">Locations</a><a href="/invite-rewards">Invite rewards</a></div><div><b>COMPANY</b><a href="/#about">About us</a><a href="/#support">Support</a><a href="/#legal">Terms of service</a><a href="/#legal">Privacy policy</a><a href="/#legal">Refund policy</a></div></div>
+          <div className="footer-links"><div><b>EXPLORE</b><Link href="/minecraft-hosting">Minecraft hosting</Link><Link href="/vps-hosting">VPS hosting</Link><Link href="/#locations">Locations</Link><Link href="/invite-rewards">Invite rewards</Link></div><div><b>COMPANY</b><Link href="/#about">About us</Link><Link href="/#support">Support</Link><Link href="/#legal">Terms of service</Link><Link href="/#legal">Privacy policy</Link><Link href="/#legal">Refund policy</Link></div></div>
         </div>
         <div className="legal-note" id="legal"><ShieldCheck size={15} /><p>For current Terms of Service, Privacy Policy, and Refund Policy details, please contact us through the official Discord support ticket channel.</p><a href={discordTicketUrl} target="_blank" rel="noreferrer">Contact support <ArrowUpRight size={13} /></a></div>
         <div className="footer-bottom"><span>© 2026 BAMBO NODES. All rights reserved.</span><span className="footer-status"><span className="live-dot" /> Hosting for your next world</span></div>

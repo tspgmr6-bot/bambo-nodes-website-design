@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { SitePreferencesProvider } from '@/components/site-preferences'
+import { MusicBar } from '@/components/music-bar'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -41,6 +42,7 @@ export default function RootLayout({
     <html lang="en">
       <body className="antialiased">
         <SitePreferencesProvider>
+          <MusicBar />
           {children}
           {process.env.NODE_ENV === 'production' && <Analytics />}
         </SitePreferencesProvider>

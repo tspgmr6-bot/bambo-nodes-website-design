@@ -1,10 +1,11 @@
 import { useId } from 'react'
+import Link from 'next/link'
 
 export function BrandLogo() {
   const filterId = useId()
 
   return (
-    <a href="/#home" className="brand-mark" aria-label="Bambo Nodes home">
+    <Link href="/#home" className="brand-mark" aria-label="Bambo Nodes home">
       <svg className="brand-logo" viewBox="0 22 128 76" aria-hidden="true" focusable="false">
         <defs>
           <filter id={filterId} colorInterpolationFilters="sRGB">
@@ -13,6 +14,6 @@ export function BrandLogo() {
         </defs>
         <image href="/bambo-nodes-logo.png" width="128" height="128" filter={`url(#${filterId})`} />
       </svg>
-    </a>
+    </Link>
   )
 }
