@@ -8,6 +8,8 @@ export const auth = betterAuth({
   trustedOrigins: [
     ...(process.env.NODE_ENV === 'development' ? [
       'http://localhost:3000',
+      // The workspace service does not always receive the v0 URL environment variables.
+      'https://bambo-nodes-website-design-7815f3a42d8af289.v0.build',
       ...(process.env.V0_RUNTIME_URL ? [process.env.V0_RUNTIME_URL] : []),
       ...(process.env.V0_DEV_APP_URL ? [process.env.V0_DEV_APP_URL] : []),
       ...(process.env.V0_BUILD_URL ? [process.env.V0_BUILD_URL] : []),
