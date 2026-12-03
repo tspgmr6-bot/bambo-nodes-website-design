@@ -120,8 +120,8 @@ export function MusicBar() {
       <audio ref={audioRef} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onError={() => { if (audioRef.current?.getAttribute('src')) { setError('Could not play this link. Use a direct, publicly accessible audio file.'); setOpen(true) } }} />
       {youtube && <YouTubePlayer source={youtube} onClear={clearTrack} alongsideLyrics={Boolean(track && showLyrics)} />}
       {track && showLyrics && <aside className={`music-lyrics${youtube ? ' music-lyrics-with-youtube' : ''}`} aria-label="Music lyrics">
-        <div className="music-lyrics-heading"><div><span>NOW PLAYING</span><strong>{track}</strong></div><button type="button" className="music-action" onClick={() => setShowLyrics(false)} aria-label="Close lyrics"><X size={16} aria-hidden="true" /></button></div>
-        <p className="music-lyrics-text">{lyrics.trim() || 'Add lyrics in music settings to see them here.'}</p>
+        <div className="music-lyrics-heading"><div><span>LYRICS · NOW PLAYING</span><strong>{track}</strong></div><button type="button" className="music-action" onClick={() => setShowLyrics(false)} aria-label="Close lyrics"><X size={16} aria-hidden="true" /></button></div>
+        <p className={`music-lyrics-text${lyrics.trim() ? '' : ' music-lyrics-empty'}`}>{lyrics.trim() || 'Add lyrics in music settings to see them here.'}</p>
       </aside>}
       {open && <div className="music-popover" id="music-settings">
         <div className="music-popover-heading"><div><strong>Your music</strong><span>Bring your own soundtrack.</span></div><button type="button" className="music-action" aria-label="Close music settings" onClick={() => setOpen(false)}><X size={16} /></button></div>

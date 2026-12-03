@@ -1122,12 +1122,13 @@ button, .desktop-nav, .mobile-nav, .button, .client-link { font-family: 'Sora', 
 .music-youtube-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 2px 2px 10px; font-size: 11px; }
 .music-youtube iframe { display: block; width: 100%; height: 200px; border: 0; }
 .music-youtube-with-lyrics { left: 16px; right: auto; }
-.music-lyrics { position: fixed; right: 16px; bottom: 16px; width: min(280px, calc(100vw - 32px)); max-height: min(400px, 55vh); overflow-y: auto; padding: 18px; border: 1px solid #345341; border-radius: 12px; background: #101b15; box-shadow: 0 16px 48px #0009; color: #e5f1e9; }
-.music-lyrics-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid #345341; }
-.music-lyrics-heading div { display: flex; min-width: 0; flex-direction: column; gap: 5px; }
-.music-lyrics-heading span { color: #8be9bd; font-size: 9px; font-weight: 700; letter-spacing: .12em; }
-.music-lyrics-heading strong { overflow-wrap: anywhere; font-size: 13px; }
-.music-lyrics-text { margin: 14px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; color: #c9dcd0; font-size: 12px; line-height: 1.8; }
+.music-lyrics { position: fixed; right: 16px; bottom: 16px; width: min(296px, calc(100vw - 32px)); max-height: min(440px, 55vh); overflow-y: auto; padding: 22px; border: 1px solid #345341; border-radius: 16px; background: #101b15; box-shadow: 0 16px 48px #0009; color: #e5f1e9; }
+.music-lyrics-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid #345341; }
+.music-lyrics-heading div { display: flex; min-width: 0; flex-direction: column; gap: 6px; }
+.music-lyrics-heading span { color: #8be9bd; font-size: 10px; font-weight: 700; letter-spacing: .12em; }
+.music-lyrics-heading strong { overflow-wrap: anywhere; font-family: 'Space Grotesk', 'Inter', sans-serif; font-size: 17px; line-height: 1.3; }
+.music-lyrics-text { margin: 20px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; color: #e5f1e9; font-family: 'Space Grotesk', 'Inter', sans-serif; font-size: 17px; font-weight: 600; letter-spacing: -.025em; line-height: 1.6; }
+.music-lyrics-empty { color: #aabbb0; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 400; letter-spacing: 0; }
 .music-popover { position: absolute; top: calc(100% + 6px); left: max(24px, calc((100% - 1240px) / 2)); width: min(340px, calc(100vw - 32px)); max-height: calc(100vh - 52px); overflow-y: auto; padding: 18px; border: 1px solid #345341; border-radius: 12px; background: #101b15; box-shadow: 0 16px 48px #0009; color: #e5f1e9; }
 .music-popover-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .music-popover-heading div { display: flex; flex-direction: column; gap: 4px; }
