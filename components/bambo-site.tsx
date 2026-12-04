@@ -2,6 +2,8 @@ import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { ArrowRight, Zap } from 'lucide-react'
 import { BamboNavigation } from '@/components/bambo-navigation'
+import { LandingIntro } from '@/components/landing-intro'
+import { WorldsSection } from '@/components/worlds-section'
 import { announcementText } from '@/lib/bambo-config'
 import {
   AboutSection,
@@ -25,12 +27,15 @@ export function BamboSiteFrame({ children }: { children: ReactNode }) {
 
 export function BamboSite() {
   return (
-    <BamboSiteFrame>
-      <HeroSection />
-      <HostingIntroSection />
-      <LocationsSection />
-      <AboutSection />
-      <SupportSection />
-    </BamboSiteFrame>
+    <LandingIntro>
+      <BamboSiteFrame>
+        <HeroSection />
+        <HostingIntroSection />
+        <WorldsSection />
+        <LocationsSection />
+        <AboutSection />
+        <SupportSection />
+      </BamboSiteFrame>
+    </LandingIntro>
   )
 }

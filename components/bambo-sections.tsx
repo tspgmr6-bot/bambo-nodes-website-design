@@ -28,6 +28,7 @@ import {
 } from 'lucide-react'
 import { LocalizedPrice, RegionalPriceNote } from '@/components/site-preferences'
 import { BrandLogo } from '@/components/brand-logo'
+import { GameShowcase } from '@/components/game-showcase'
 import {
   amdPlans,
   discordTicketUrl,
@@ -95,7 +96,7 @@ export function HeroSection({ variant = 'home' }: { variant?: 'home' | 'minecraf
           </div>
           <div className="hero-note"><span className="note-line" /> Built for communities, creators, and growing workloads.</div>
         </div>
-        <div className="hero-art">
+        {isMinecraft ? <div className="hero-art">
           <div className="art-orbit art-orbit-one" />
           <div className="art-orbit art-orbit-two" />
           <div className="art-glow" />
@@ -112,7 +113,7 @@ export function HeroSection({ variant = 'home' }: { variant?: 'home' | 'minecraf
           <div className="floating-chip chip-server"><span className="chip-icon"><Server size={15} aria-hidden="true" /></span><span><b>AMD EPYC</b><small>Enterprise processors</small></span></div>
           <div className="floating-chip chip-storage"><span className="chip-icon"><HardDrive size={15} aria-hidden="true" /></span><span><b>NVMe infrastructure</b><small>Built for responsive worlds</small></span></div>
           <div className="art-caption"><span className="caption-square" /> ENGINEERED FOR WHAT YOU BUILD</div>
-        </div>
+        </div> : <GameShowcase />}
       </div>
       <div className="hero-highlights page-shell" aria-label="BAMBO NODES infrastructure highlights">
         {heroHighlights.map(({ icon: Icon, label, value }) => (
@@ -252,7 +253,7 @@ export function HostingIntroSection() {
             </div>
             <div className="service-card-visual service-card-visual-minecraft" aria-hidden="true">
               <div className="service-visual-grid" />
-              <Image src="/bambo-hero-cinematic.png" alt="" fill sizes="(max-width: 680px) 100vw, 42vw" className="service-card-image" />
+              <Image src="/game-voxel.png" alt="" fill sizes="(max-width: 680px) 100vw, 42vw" className="service-card-image" />
               <span className="service-visual-label"><span /> WORLD NODE / 01</span>
             </div>
           </article>
@@ -367,9 +368,7 @@ export function AboutSection() {
     <section className="about-section section-space" id="about">
       <div className="page-shell about-layout">
         <div className="about-visual" aria-hidden="true">
-          <div className="about-cube about-cube-back" />
-          <div className="about-cube about-cube-front"><span /><span /><span /></div>
-          <div className="about-orbit" />
+          <Image src="/game-survival.png" alt="" fill sizes="(max-width: 580px) 100vw, 50vw" className="about-world-image" />
           <div className="about-label"><span className="live-dot" /> COMMUNITY FIRST</div>
         </div>
         <div className="about-copy">
