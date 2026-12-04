@@ -2,245 +2,39 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import {
-  ArrowRight,
-  ArrowUpRight,
-  ChevronDown,
-  Cloud,
-  Gamepad2,
-  MapPin,
-  Menu,
-  Server,
-  UserRound,
-  X,
-} from 'lucide-react'
+import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react'
 import { currencyOptions, languageOptions, useSitePreferences } from '@/components/site-preferences'
 import { BrandLogo } from '@/components/brand-logo'
+import { orderUrls } from '@/lib/bambo-config'
 
-const navigation = [
+const links = [
   { label: 'Home', href: '/' },
-  { label: 'About Us', href: '/#about' },
-  { label: 'Support', href: '/#support' },
+  { label: 'Minecraft Hosting', href: '/minecraft-hosting' },
+  { label: 'VPS Hosting', href: '/vps-hosting' },
+  { label: 'About', href: '/#about' },
+  { label: 'Discord', href: orderUrls.discord, external: true },
 ]
 
-const serviceLinks = [
-  {
-    title: 'Minecraft Server Hosting',
-    description: 'High-performance hosting for your next world.',
-    href: '/minecraft-hosting',
-    icon: Gamepad2,
-  },
-  {
-    title: 'VPS Hosting',
-    description: 'Powerful virtual servers, built to scale.',
-    href: '/vps-hosting',
-    icon: Cloud,
-  },
-]
-
-const locationLinks = [
-  { name: 'India · Delhi', hardware: 'AMD EPYC 7502' },
-  { name: 'India · Mumbai', hardware: 'AMD EPYC 9' },
-  { name: 'Dubai', hardware: 'Intel Xeon Platinum' },
-  { name: 'France', hardware: 'AMD Ryzen 9' },
-]
-
-function PreferenceDropdown<T extends string>({
-  label,
-  value,
-  options,
-  onSelect,
-}: {
-  label: string
-  value: T
-  options: readonly { code: T; label: string; shortLabel: string; flag: string }[]
-  onSelect: (value: T) => void
-}) {
+function PreferenceDropdown<T extends string>({ label, value, options, onSelect }: { label: string; value: T; options: readonly { code: T; label: string; shortLabel: string; flag: string }[]; onSelect: (value: T) => void }) {
   const detailsRef = useRef<HTMLDetailsElement>(null)
   const selected = options.find((option) => option.code === value) ?? options[0]
-
-  return (
-    <details ref={detailsRef} className="preference-menu">
-      <summary aria-label={`${label}: ${selected.label}`}>
-        <span className={`country-flag country-flag-${selected.flag}`} aria-hidden="true" />
-        <span className="preference-current">{selected.shortLabel}</span>
-        <ChevronDown size={12} aria-hidden="true" />
-      </summary>
-      <div className="preference-options" aria-label={label}>
-        {options.map((option) => (
-          <button
-            key={option.code}
-            className="preference-option"
-            type="button"
-            aria-pressed={option.code === value}
-            onClick={() => {
-              onSelect(option.code)
-              if (detailsRef.current) detailsRef.current.open = false
-            }}
-          >
-            <span className={`country-flag country-flag-${option.flag}`} aria-hidden="true" />
-            <span>{option.label}</span>
-          </button>
-        ))}
-      </div>
-    </details>
-  )
+  return <details ref={detailsRef} className="preference-menu"><summary aria-label={`${label}: ${selected.label}`}><span className={`country-flag country-flag-${selected.flag}`} aria-hidden="true" /><span className="preference-current">{selected.shortLabel}</span><ChevronDown size={12} aria-hidden="true" /></summary><div className="preference-options" aria-label={label}>{options.map((option) => <button key={option.code} className="preference-option" type="button" aria-pressed={option.code === value} onClick={() => { onSelect(option.code); if (detailsRef.current) detailsRef.current.open = false }}><span className={`country-flag country-flag-${option.flag}`} aria-hidden="true" /><span>{option.label}</span></button>)}</div></details>
 }
 
 function SitePreferenceControls({ mobile = false }: { mobile?: boolean }) {
   const { language, setLanguage, currency, setCurrency } = useSitePreferences()
-
-  return (
-    <div className={`site-preference-controls${mobile ? ' mobile-preference-controls' : ' nav-preference-controls'}`}>
-      <PreferenceDropdown label="Language" value={language} options={languageOptions} onSelect={setLanguage} />
-      <PreferenceDropdown label="Price region and currency" value={currency} options={currencyOptions} onSelect={setCurrency} />
-    </div>
-  )
+  return <div className={`site-preference-controls${mobile ? ' mobile-preference-controls' : ' nav-preference-controls'}`}><PreferenceDropdown label="Language" value={language} options={languageOptions} onSelect={setLanguage} /><PreferenceDropdown label="Price region and currency" value={currency} options={currencyOptions} onSelect={setCurrency} /></div>
 }
-
 
 export function BamboNavigation() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [openDropdown, setOpenDropdown] = useState<'services' | 'locations' | null>(null)
   const headerRef = useRef<HTMLElement>(null)
-
   useEffect(() => {
-    function handlePointerDown(event: PointerEvent) {
-      if (!headerRef.current?.contains(event.target as Node)) {
-        setOpenDropdown(null)
-        setMenuOpen(false)
-      }
-    }
-
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') {
-        setOpenDropdown(null)
-        setMenuOpen(false)
-      }
-    }
-
+    function handlePointerDown(event: PointerEvent) { if (!headerRef.current?.contains(event.target as Node)) setMenuOpen(false) }
+    function handleKeyDown(event: KeyboardEvent) { if (event.key === 'Escape') setMenuOpen(false) }
     document.addEventListener('pointerdown', handlePointerDown)
     document.addEventListener('keydown', handleKeyDown)
-    return () => {
-      document.removeEventListener('pointerdown', handlePointerDown)
-      document.removeEventListener('keydown', handleKeyDown)
-    }
+    return () => { document.removeEventListener('pointerdown', handlePointerDown); document.removeEventListener('keydown', handleKeyDown) }
   }, [])
-
-  return (
-    <header ref={headerRef} className="site-header">
-      <div className="nav-shell page-shell">
-        <BrandLogo />
-        <nav className="desktop-nav" aria-label="Main navigation">
-          <Link href="/">Home</Link>
-          <div
-            className={`nav-dropdown${openDropdown === 'services' ? ' is-open' : ''}`}
-            onMouseEnter={() => setOpenDropdown('services')}
-            onMouseLeave={() => setOpenDropdown(null)}
-          >
-            <button
-              className="nav-dropdown-trigger"
-              type="button"
-              aria-expanded={openDropdown === 'services'}
-              aria-controls="services-dropdown"
-              onClick={() => setOpenDropdown('services')}
-            >
-              Services <ChevronDown size={13} aria-hidden="true" />
-            </button>
-            <div className="services-dropdown" id="services-dropdown" aria-label="Hosting services">
-              <div className="mega-dropdown-heading">
-                <span>BUILT FOR YOUR NEXT MOVE</span>
-                <p>Two ways to power what matters.</p>
-              </div>
-              <div className="services-dropdown-grid">
-                {serviceLinks.map(({ title, description, href, icon: Icon }) => (
-                  <Link className="service-dropdown-card" href={href} key={href}>
-                    <span className="dropdown-icon"><Icon size={19} aria-hidden="true" /></span>
-                    <span className="dropdown-card-copy"><b>{title}</b><small>{description}</small></span>
-                    <ArrowUpRight size={15} aria-hidden="true" />
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-          <div
-            className={`nav-dropdown${openDropdown === 'locations' ? ' is-open' : ''}`}
-            onMouseEnter={() => setOpenDropdown('locations')}
-            onMouseLeave={() => setOpenDropdown(null)}
-          >
-            <button
-              className="nav-dropdown-trigger"
-              type="button"
-              aria-expanded={openDropdown === 'locations'}
-              aria-controls="locations-dropdown"
-              onClick={() => setOpenDropdown('locations')}
-            >
-              Locations <ChevronDown size={13} aria-hidden="true" />
-            </button>
-            <div className="locations-dropdown" id="locations-dropdown" aria-label="Hosting locations">
-              <div className="mega-dropdown-heading">
-                <span>OUR INFRASTRUCTURE</span>
-                <p>Find your closest node.</p>
-              </div>
-              {locationLinks.map((location) => (
-                <Link className="location-dropdown-link" href="/#locations" key={location.name}>
-                  <span className="location-dropdown-icon"><MapPin size={15} aria-hidden="true" /></span>
-                  <span><b>{location.name}</b><small>{location.hardware}</small></span>
-                  <ArrowRight size={14} aria-hidden="true" />
-                </Link>
-              ))}
-            </div>
-          </div>
-          {navigation.slice(1).map((item) => (
-            <Link key={item.href} href={item.href}>{item.label}</Link>
-          ))}
-        </nav>
-        <div className="nav-actions">
-          <SitePreferenceControls />
-          <Link className="button button-primary nav-order" href="/client-area">
-            <UserRound size={15} aria-hidden="true" /> Client Area <ArrowUpRight size={13} aria-hidden="true" />
-          </Link>
-        </div>
-        <button
-          className="menu-toggle"
-          type="button"
-          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-navigation"
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          {menuOpen ? <X size={20} /> : <Menu size={20} />}
-        </button>
-      </div>
-      <nav
-        id="mobile-navigation"
-        className={`mobile-nav${menuOpen ? ' is-open' : ''}`}
-        aria-label="Mobile navigation"
-        aria-hidden={!menuOpen}
-      >
-        <Link href="/" onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>Home</Link>
-        <details className="mobile-services-menu" tabIndex={menuOpen ? 0 : -1}>
-          <summary>Services <ChevronDown size={14} aria-hidden="true" /></summary>
-          {serviceLinks.map(({ title, href }) => (
-            <Link href={href} key={href} onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>{title}</Link>
-          ))}
-        </details>
-        <details className="mobile-services-menu" tabIndex={menuOpen ? 0 : -1}>
-          <summary>Locations <ChevronDown size={14} aria-hidden="true" /></summary>
-          {locationLinks.map((location) => (
-            <Link href="/#locations" key={location.name} onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>{location.name}</Link>
-          ))}
-        </details>
-        {navigation.slice(1).map((item) => (
-          <Link key={item.href} href={item.href} onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>
-            {item.label}
-          </Link>
-        ))}
-        <SitePreferenceControls mobile />
-        <Link className="button button-primary mobile-order" href="/client-area" onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>
-          <UserRound size={14} aria-hidden="true" /> Client Area <ArrowUpRight size={14} aria-hidden="true" />
-        </Link>
-      </nav>
-    </header>
-  )
+  return <header ref={headerRef} className="site-header"><div className="nav-shell page-shell"><BrandLogo /><nav className="desktop-nav" aria-label="Main navigation">{links.map((link) => <Link key={link.label} href={link.href} target={link.external ? '_blank' : undefined} rel={link.external ? 'noreferrer' : undefined}>{link.label}</Link>)}</nav><div className="nav-actions"><SitePreferenceControls /><Link className="client-link" href="/client-area/sign-in">Login</Link><Link className="button button-primary nav-order" href="/client-area">Client Area <ArrowUpRight size={13} aria-hidden="true" /></Link></div><button className="menu-toggle" type="button" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen((open) => !open)}>{menuOpen ? <X size={20} /> : <Menu size={20} />}</button></div><nav id="mobile-navigation" className={`mobile-nav${menuOpen ? ' is-open' : ''}`} aria-label="Mobile navigation" aria-hidden={!menuOpen}>{links.map((link) => <Link key={link.label} href={link.href} target={link.external ? '_blank' : undefined} rel={link.external ? 'noreferrer' : undefined} onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>{link.label}</Link>)}<SitePreferenceControls mobile /><Link href="/client-area/sign-in" onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>Login</Link><Link className="button button-primary mobile-order" href="/client-area" onClick={() => setMenuOpen(false)} tabIndex={menuOpen ? 0 : -1}>Client Area <ArrowUpRight size={14} aria-hidden="true" /></Link></nav></header>
 }

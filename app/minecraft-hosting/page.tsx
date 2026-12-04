@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { BamboSiteFrame } from '@/components/bambo-site'
+import { MinecraftDetails } from '@/components/minecraft-details'
 import {
   HeroSection,
   PerformancePlansSection,
@@ -16,6 +17,7 @@ export default function MinecraftHostingPage() {
   return (
     <BamboSiteFrame>
       <HeroSection variant="minecraft" />
+      <MinecraftDetails />
       <PerformancePlansSection />
       <SupportSection />
     </BamboSiteFrame>

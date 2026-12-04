@@ -2,6 +2,7 @@ import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { SitePreferencesProvider } from '@/components/site-preferences'
 import './globals.css'
+import './premium.css'
 
 export const metadata: Metadata = {
   title: 'BAMBO NODES — Minecraft & VPS Hosting',
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: 'dark',
-  themeColor: '#080B0A',
+  themeColor: '#07090D',
 }
 
 export default function RootLayout({
@@ -39,7 +40,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="bg-background">
-      <body className="antialiased">
+      <body className="font-sans antialiased">
         <SitePreferencesProvider>
           {children}
           {process.env.NODE_ENV === 'production' && <Analytics />}
